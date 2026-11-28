@@ -197,3 +197,28 @@ Verify independently in **terminal 4** (no secrets printed, no request quota con
 These PIDs are historical evidence, **not reusable identifiers**. Port listening verifies local process presence, not authenticated gateway request, Cloudflare VPC transport, or inference. The restarted gateway also has `--ttl 900` and can stop again; do not delay real diagnostics after restart. If the gateway stops, check port 8093 first, then restart it using the existing persistent token file; **do not rotate the token again unnecessarily**. Only rotate if lost/compromised, and synchronize the new token to GitHub before testing. Do not regenerate HMAC key. In a disk-loss scenario, the bearer file itself is lost unless independently backed up.
 
 **Remaining:** validate live tunnel and gateway auth before opening temporary HTTPS ingress; renew `R10_NOT_AFTER` just before diagnostic calls; do not consume the nine-admission benchmark gate.
+
+## Cloudflare workers.dev ingress activation and OAuth recovery — 2026-11-28
+
+**Preflight, terminal 4:** `wrangler.jsonc` line 6 had `"workers_dev": false`; `npx --yes wrangler@4 whoami` identified `daniel@dzzk.dev` and Cloudflare account `37cfceb9bfb0fa822746c398070e8d1e`, with Workers write scopes but missing `billing:write`. `wrangler secret list` confirmed secret names `R10_GATE_ID`, `R10_HMAC_KEY`, `R10_NOT_AFTER` (values not displayed). This establishes secret *presence*, not runtime correctness.
+
+**First ingress attempt:** In ephemeral deploy directory `/var/folders/p3/ydjk_m194wn_ffc9zhkqm1xh0000gn/T/edh-r10-deploy.YnMwJm/experiments/r10/byoi`, changed `"workers_dev": false` to `true` in the **local** `wrangler.jsonc` and ran `CLOUDFLARE_ACCOUNT_ID=37cfceb9bfb0fa822746c398070e8d1e npx --yes wrangler@4 deploy`. Failed before upload with Cloudflare API `GET /accounts/37cfceb9bfb0fa822746c398070e8d1e/workers/services/edh-r10-byoi-worker` returning HTTP **401 Unauthorized**, Cloudflare error **10000 Authentication error**. Diagnostic log `~/.wrangler/logs/wrangler-2026-11-28_18-22-58_506.log` showed request and response at lines 53/73 and error at lines 93/95. No public route was confirmed from this failed attempt.
+
+**OAuth repair:** `npx --yes wrangler@4 login` opened Cloudflare browser authorization; user confirmed “Authorization granted to Wrangler.” Follow-up `CLOUDFLARE_ACCOUNT_ID=... npx --yes wrangler@4 whoami` showed the same account and newly present `billing (write)` scope. This sequence is consistent with a stale/insufficient OAuth token, but does **not** isolate which permission caused 401.
+
+**Successful retry, terminal 4:** From the same ephemeral deploy directory, with local `"workers_dev": true`, ran `CLOUDFLARE_ACCOUNT_ID=37cfceb9bfb0fa822746c398070e8d1e npx --yes wrangler@4 deploy`. Verified output:
+
+```text
+Total Upload: 6.12 KiB / gzip: 2.30 KiB
+env.R10_NONCES (R10NonceGate)                         Durable Object
+env.PRIVATE_GATEWAY (01a21d39-e39c-75a0-9bea-a82ad41879af) VPC Service
+Uploaded edh-r10-byoi-worker (6.97 sec)
+[WARNING] workers.dev enabled and preview_urls unspecified: Preview URLs enabled by default.
+Deployed edh-r10-byoi-worker triggers (2.15 sec)
+  https://edh-r10-byoi-worker.daniel-7cf.workers.dev
+Current Version ID: fb060abe-0a54-4c70-81a1-8f1455e691ce
+```
+
+**Security decision:** Preview URLs were enabled *implicitly* on this deployment, not explicitly requested. For the experiment, set `"preview_urls": false` in the temporary deployment configuration and redeploy to avoid extra preview entrypoints. Keep `workers_dev: true` only for the bounded test; disable it afterward and deploy again. Preview URL controls are distinct from the main workers.dev route. This is a recommendation, not yet executed.
+
+**Verification still pending:** Negative unsigned request should fail closed; renew expired `R10_NOT_AFTER` immediately before signed diagnostic, ensure gateway port 8093 and tunnel active, verify DO/VPC/LLM path, then one-shot nine-trial run with isolated gate. Never infer E2E success merely from successful deployment. No secrets printed in runbook.
