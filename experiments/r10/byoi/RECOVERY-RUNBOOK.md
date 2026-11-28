@@ -222,3 +222,9 @@ Current Version ID: fb060abe-0a54-4c70-81a1-8f1455e691ce
 **Security decision:** Preview URLs were enabled *implicitly* on this deployment, not explicitly requested. For the experiment, set `"preview_urls": false` in the temporary deployment configuration and redeploy to avoid extra preview entrypoints. Keep `workers_dev: true` only for the bounded test; disable it afterward and deploy again. Preview URL controls are distinct from the main workers.dev route. This is a recommendation, not yet executed.
 
 **Verification still pending:** Negative unsigned request should fail closed; renew expired `R10_NOT_AFTER` immediately before signed diagnostic, ensure gateway port 8093 and tunnel active, verify DO/VPC/LLM path, then one-shot nine-trial run with isolated gate. Never infer E2E success merely from successful deployment. No secrets printed in runbook.
+
+### Preview URLs explicitly disabled — verified deployment
+
+Terminal 4 updated the **ephemeral local** `wrangler.jsonc` to contain `"preview_urls": false` while keeping `"workers_dev": true`, then redeployed successfully. Wrangler reported Worker upload 6.12 KiB (gzip 2.30 KiB), DO `R10_NONCES` and VPC service `PRIVATE_GATEWAY` bindings, public ingress `https://edh-r10-byoi-worker.daniel-7cf.workers.dev`, and **Current Version ID `b112e1b9-d751-4cbb-963d-e0dc8166eff9`**. Wrangler warning stated that Preview URLs are **still disabled** and suggested enabling them; this warning is informational and does not indicate failed deployment. Keep preview URLs disabled for this bounded experiment. This deployment supersedes version `fb060abe-0a54-4c70-81a1-8f1455e691ce`.
+
+Next: perform unsigned negative HTTP request and capture status/body without sending bearer or HMAC material. No evidence of actual end-to-end VPC-to-Mac inference yet. The temporary public route must be disabled after the test.
