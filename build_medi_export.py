@@ -26,7 +26,6 @@ for arm in 'ABC':
         (root/'source-08.html').write_text(page('Source navigation','<ul>'+''.join(links[:8])+'</ul>'),encoding='utf-8')
     (root/'index.html').write_text(page('Source files','<ul>'+''.join(links)+'</ul>'),encoding='utf-8')
     (root/'robots.txt').write_text('User-agent: *\nAllow: /\n')
-    (root/'_headers').write_text('/*\n  X-Robots-Tag: noindex, nofollow\n')
     with zipfile.ZipFile(out/('site-'+arm+'.zip'),'w',zipfile.ZIP_DEFLATED) as z:
         for p in root.iterdir():z.write(p,p.name)
 with zipfile.ZipFile(out/'A.zip') as a,zipfile.ZipFile(out/'B.zip') as b:
