@@ -10,6 +10,8 @@ In a [local synthetic matched-pair run](docs/evidence/adr-live-matched-pair.md),
 
 ## Engineering Portfolio
 
+**Evidence navigation:** [Model-Agnostic Evidence Discovery Interface (MEDI)](EVIDENCE.md) — public primary sources, version references and evidence boundaries. Experimental documentation, not reviewer instructions.
+
 **EDH — Agentic Software Delivery Research**  
 Architecture · Execution Governance · Engineering Evidence · Research Portfolio
 
