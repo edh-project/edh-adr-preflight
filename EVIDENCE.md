@@ -6,6 +6,10 @@ Experimental documentation interface, not a standard or a production capability.
 
 ## Public evidence navigation
 
+[Machine-readable evidence manifest](docs/evidence/manifest.json) · [JSON Schema](docs/evidence/manifest.schema.json)
+
+For GitHub UI access failures, the manifest provides commit-pinned blob and raw URLs for file sources. Workflow and Wiki links are separately identified as mutable records or potentially inaccessible artifacts. This is a fallback, not a guarantee of accessibility.
+
 - [R10 BYOI evidence index](docs/evidence/r10-byoi-index.md): source inspection, operator observations and explicit gaps.
 - [ADR preflight implementation](preflight.py) and [PR admission](pr_preflight.py).
 - [Matched-pair local evidence](docs/evidence/adr-live-matched-pair.md).
