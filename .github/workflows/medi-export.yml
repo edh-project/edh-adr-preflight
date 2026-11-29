@@ -1,0 +1,27 @@
+name: MEDI evidence export
+on:
+  push:
+    branches: [research/medi-export]
+    paths: ['build_medi_export.py', '.github/workflows/medi-export.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    if: github.ref == 'refs/heads/research/medi-export'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 build_medi_export.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: medi-evidence-export
+          path: export/*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: medi-operator-manifest
+          path: export/manifest.json
