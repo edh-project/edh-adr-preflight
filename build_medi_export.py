@@ -13,8 +13,8 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 for arm in 'ABC':
     root=out/arm;root.mkdir()
     entries=dict(raw)
-    if arm=='B':entries['EVIDENCE.md']=('# Source navigation\n\n'+'\n'.join('- '+p for p in raw)+'\n').encode()
-    if arm=='C':entries={'CORPUS.txt':b'\n'.join(('===== BEGIN '+p+' =====\n').encode()+b+('\n===== END '+p+' =====\n').encode() for p,b in raw.items())}
+    if arm=='B':entries['EVIDENCE.md']=('# Source navigation\n\n'+'\n'.join('- ['+p+']('+p+')' for p in raw)+'\n').encode()
+    if arm=='C':entries={'CORPUS.txt':b'\n'.join(('===== BEGIN '+p+' | git blob '+expected[p]+' =====\n').encode()+b+('\n===== END '+p+' =====\n').encode() for p,b in raw.items())}
     with zipfile.ZipFile(out/(arm+'.zip'),'w',zipfile.ZIP_DEFLATED) as z:
         for p,b in entries.items():z.writestr(p,b)
     links=[]
@@ -22,6 +22,8 @@ for arm in 'ABC':
         name='source-%02d.html'%i
         (root/name).write_text(page(p,'<pre>'+html.escape(b.decode())+'</pre>'),encoding='utf-8')
         links.append('<li><a href="'+name+'">'+html.escape(p)+'</a></li>')
+    if arm=='B':
+        (root/'source-08.html').write_text(page('Source navigation','<ul>'+''.join(links[:8])+'</ul>'),encoding='utf-8')
     (root/'index.html').write_text(page('Source files','<ul>'+''.join(links)+'</ul>'),encoding='utf-8')
     (root/'robots.txt').write_text('User-agent: *\nAllow: /\n')
     (root/'_headers').write_text('/*\n  X-Robots-Tag: noindex, nofollow\n')
