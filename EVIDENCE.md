@@ -19,3 +19,7 @@ For GitHub UI access failures, the manifest provides commit-pinned blob and raw 
 - [Engineering roadmap](https://github.com/edh-project/edh-adr-preflight/wiki/Engineering-Evidence-and-Development-Roadmap), [research portfolio](https://github.com/edh-project/edh-adr-preflight/wiki/A-SDLC-Research-Portfolio) and [open experimental PR #10](https://github.com/edh-project/edh-adr-preflight/pull/10).
 
 The index is author-curated navigation, not independent attestation, a complete inventory, or instructions to a reviewer. Evidence can support negative conclusions. A successful CI run is not proof of live integration; a draft is not merged functionality. Reviewers retain independent judgment. No evaluation result is claimed.
+
+## Research reproducibility
+
+[Original pilot protocol](docs/research/evidence-discoverability-protocol.md) · [Cross-system review protocol](docs/research/cross-model-review-protocol.md) · [Review metadata schema](experiments/evidence-discoverability/review-record.schema.json). These documents describe proposed research, not instructions to independent reviewers. No cross-system comparison has been completed.
