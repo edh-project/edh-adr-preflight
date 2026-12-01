@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 367" width="680" height="734" role="img" aria-labelledby="title desc">
+  <title id="title">Historical navigation of independent evidence changesets</title>
+  <desc id="desc">Original baseline 94ce5e4 branches into MEDI PR 12, with six selected historical revisions ending at 6ff5a14, and Engineering Evidence PR 13, snapshot cddfe9d. Future implementation is pending acceptance. The diagram records selected snapshots, not every commit.</desc>
+  <rect width="340" height="367" rx="7" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#243347">
+  <rect x="72" y="5" width="196" height="45" rx="6" stroke="#64748b" fill="#f1f5f9"/>
+  <text x="170" y="23" font-size="12" font-weight="600">Original baseline</text>
+  <text x="170" y="39" font-size="10">94ce5e4</text>
+  <path d="M170 50 V68 H85 V86 M170 68 H255 V86" stroke="#94a3b8" fill="none"/>
+  <text x="85" y="81" font-size="10" font-weight="600" fill="#28639a">PR #12</text>
+  <text x="255" y="81" font-size="10" font-weight="600" fill="#176e5c">PR #13</text>
+  <rect x="5" y="88" width="160" height="35" rx="5" stroke="#4685bf" fill="#eef5fc"/>
+  <text x="85" y="102" font-size="10.5">Initial index</text>
+  <text x="85" y="115" font-size="9">70a0d5d</text>
+  <path d="M85 123 V131" stroke="#4685bf"/>
+  <rect x="5" y="131" width="160" height="35" rx="5" stroke="#4685bf" fill="#eef5fc"/>
+  <text x="85" y="145" font-size="10.5">Human-readable MEDI</text>
+  <text x="85" y="158" font-size="9">48a2584</text>
+  <path d="M85 166 V174" stroke="#4685bf"/>
+  <rect x="5" y="174" width="160" height="35" rx="5" stroke="#4685bf" fill="#eef5fc"/>
+  <text x="85" y="188" font-size="10.5">Structured manifest</text>
+  <text x="85" y="201" font-size="9">657f232</text>
+  <path d="M85 209 V217" stroke="#4685bf"/>
+  <rect x="5" y="217" width="160" height="35" rx="5" stroke="#4685bf" fill="#eef5fc"/>
+  <text x="85" y="231" font-size="10.5">Review protocol</text>
+  <text x="85" y="244" font-size="9">a8a6aaa</text>
+  <path d="M85 252 V260" stroke="#4685bf"/>
+  <rect x="5" y="260" width="160" height="35" rx="5" stroke="#4685bf" fill="#eef5fc"/>
+  <text x="85" y="274" font-size="10.5">Pre-remediation</text>
+  <text x="85" y="287" font-size="9">253ce21</text>
+  <path d="M85 295 V303" stroke="#4685bf"/>
+  <rect x="5" y="303" width="160" height="35" rx="5" stroke="#4685bf" fill="#eef5fc"/>
+  <text x="85" y="317" font-size="10.5">Integrity + visible URLs</text>
+  <text x="85" y="330" font-size="9">6ff5a14</text>
+  <rect x="175" y="88" width="160" height="76" rx="5" stroke="#319780" fill="#eef8f5"/>
+  <text x="255" y="105" font-size="11" font-weight="600">Engineering evidence</text>
+  <text x="255" y="123" font-size="10">Original CI artifacts</text>
+  <text x="255" y="138" font-size="10">Hardening proposals</text>
+  <text x="255" y="153" font-size="9">cddfe9d</text>
+  <path d="M255 164 V192" stroke="#319780" stroke-dasharray="4 4"/>
+  <rect x="175" y="192" width="160" height="54" rx="5" stroke="#94a3b8" stroke-dasharray="4 3" fill="none"/>
+  <text x="255" y="214" font-size="10">Future implementation</text>
+  <text x="255" y="231" font-size="10">Pending acceptance</text>
+  <text x="85" y="357" font-size="10" fill="#28639a">Evidence accessibility</text>
+  <text x="255" y="357" font-size="10" fill="#176e5c">Engineering evidence</text>
+  </g>
+</svg>
