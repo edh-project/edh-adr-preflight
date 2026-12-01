@@ -35,6 +35,22 @@ Architecture · Execution Governance · Engineering Evidence · Research Portfol
 
 Reviewer feedback is most useful on the actual engineering objective, existing capabilities to reuse, authority boundaries, representative workloads and measurable acceptance criteria. The next step is to agree a bounded, reproducible case before committing to integration. No production deployment or organization-wide adoption is implied.
 
+### Evidence development: branches and historical snapshots
+
+Two independent, open draft changesets extend the common [pre-navigation baseline](https://github.com/edh-project/edh-adr-preflight/tree/94ce5e4a8529956fba7ffc91f9f1db190827930d). Neither candidate is merged; the links distinguish evolving branches from fixed Git revisions.
+
+- **Evidence accessibility (MEDI)** — experimental navigation and pinned-source integrity. [PR #12](https://github.com/edh-project/edh-adr-preflight/pull/12) · Current branch: <https://github.com/edh-project/edh-adr-preflight/tree/research/evidence-discoverability-pilot>
+- **Reproducible engineering evidence** — archived original CI reports and bounded hardening proposals. [PR #13](https://github.com/edh-project/edh-adr-preflight/pull/13) · Current branch: <https://github.com/edh-project/edh-adr-preflight/tree/docs/engineering-evidence-snapshot>
+
+**Fixed revision history (2026-11-29 to 2026-12-01):**
+
+- MEDI: [initial index](https://github.com/edh-project/edh-adr-preflight/tree/70a0d5d0b9b01023076039aedef4171a585e161b) → [human-readable interface](https://github.com/edh-project/edh-adr-preflight/tree/48a25849f781712cb9a7a43d2474e8e2b8da72dc) → [manifest](https://github.com/edh-project/edh-adr-preflight/tree/657f232ee929fc8462bcd6de6dae2e1b40d0fa72) → [review protocol](https://github.com/edh-project/edh-adr-preflight/tree/a8a6aaa890301222032f0d80021e736810f84fab) → [pre-remediation](https://github.com/edh-project/edh-adr-preflight/tree/253ce21f4226ea4999dd12f59a120659de2a686c) → [integrity and visible URLs](https://github.com/edh-project/edh-adr-preflight/tree/6ff5a14224b593d7c4744086598a31fbb3998014). [Full change comparison](https://github.com/edh-project/edh-adr-preflight/compare/94ce5e4a8529956fba7ffc91f9f1db190827930d...6ff5a14224b593d7c4744086598a31fbb3998014).
+- Engineering evidence: [common baseline](https://github.com/edh-project/edh-adr-preflight/tree/94ce5e4a8529956fba7ffc91f9f1db190827930d) → [original CI evidence snapshot](https://github.com/edh-project/edh-adr-preflight/tree/cddfe9db9cbd40a7434955565d6610220cd56079). [Full change comparison](https://github.com/edh-project/edh-adr-preflight/compare/94ce5e4a8529956fba7ffc91f9f1db190827930d...cddfe9db9cbd40a7434955565d6610220cd56079).
+
+Direct evidence entry points at the fixed candidate revisions: <https://github.com/edh-project/edh-adr-preflight/blob/6ff5a14224b593d7c4744086598a31fbb3998014/EVIDENCE.md> and <https://github.com/edh-project/edh-adr-preflight/blob/cddfe9db9cbd40a7434955565d6610220cd56079/docs/evidence/engineering-snapshot.md>.
+
+These are historical Git snapshots and navigation aids, not equivalent live infrastructure snapshots or proof of improved audit outcomes. Proposed engineering work remains subject to separate acceptance.
+
 ## Feedback & Contact
 
 - [Technical review and architecture discussion](https://github.com/edh-project/edh-adr-preflight/discussions/3) — feedback, research priorities and acceptance criteria.
