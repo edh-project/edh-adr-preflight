@@ -198,7 +198,7 @@ def main():
                 trivy = install("trivy", root, evidence["tools"])
                 evidence["stage"] = "build"
                 command(["docker", "build", "--platform", "linux/amd64", "--pull",
-                         "--network=none", "-t", IMAGE, "."], timeout=180)
+                         "--network=default", "-t", IMAGE, "."], timeout=180)
                 config = json.loads(command(["docker", "image", "inspect", IMAGE]).stdout)[0]
                 if config["Config"]["User"] != "10001:10001" or config["Architecture"] != "amd64":
                     raise ValueError("Unexpected image user or architecture")
@@ -228,6 +228,11 @@ def main():
                 if bom.get("bomFormat") != "CycloneDX" or not bom.get("components"):
                     raise ValueError("Missing SBOM components")
                 evidence["sbom_components"] = len(bom["components"])
+                patched = [c.get("version") for c in bom["components"]
+                           if c.get("name") == "krb5-libs"]
+                evidence["krb5_libs_versions"] = patched
+                if patched != ["1.22.3-r0"]:
+                    raise ValueError("Expected patched Kerberos library in SBOM")
                 if counts.get("HIGH", 0) or counts.get("CRITICAL", 0):
                     raise ValueError("HIGH or CRITICAL image findings block integration")
                 evidence["stage"] = "docker_fixtures"
