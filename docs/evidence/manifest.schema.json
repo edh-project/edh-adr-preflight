@@ -13,7 +13,7 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "1.0"
+      "const": "2.0"
     },
     "title": {
       "type": "string"
@@ -93,20 +93,48 @@
                 "raw_url": {
                   "type": "string",
                   "format": "uri"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$",
+                  "description": "SHA-256 of exact committed file bytes at repository/revision/path; not HTML, a transport wrapper or a claim of semantic validity."
+                },
+                "byte_count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Length in bytes of the same committed file content."
                 }
               },
               "dependentRequired": {
                 "revision": [
                   "path",
-                  "raw_url"
+                  "raw_url",
+                  "sha256",
+                  "byte_count"
                 ],
                 "path": [
                   "revision",
-                  "raw_url"
+                  "raw_url",
+                  "sha256",
+                  "byte_count"
                 ],
                 "raw_url": [
                   "revision",
-                  "path"
+                  "path",
+                  "sha256",
+                  "byte_count"
+                ],
+                "sha256": [
+                  "revision",
+                  "path",
+                  "raw_url",
+                  "byte_count"
+                ],
+                "byte_count": [
+                  "revision",
+                  "path",
+                  "raw_url",
+                  "sha256"
                 ]
               }
             }

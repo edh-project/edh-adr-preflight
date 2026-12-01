@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "title": "Model-Agnostic Evidence Discovery Interface (MEDI)",
   "snapshot_date": "2026-11-29",
   "scope": "Curated navigation, not complete evidence inventory or independent attestation",
@@ -16,7 +16,9 @@
           "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
           "path": "experiments/r10/byoi/worker.mjs",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "sha256": "797818c1ade72c7e9afebfff1bdf1e94ec86bbf8c978ef4943b2ee8d9f65eeac",
+          "byte_count": 6348
         }
       ],
       "limitations": [
@@ -33,7 +35,9 @@
           "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
           "path": "experiments/r10/byoi/worker.mjs",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "sha256": "797818c1ade72c7e9afebfff1bdf1e94ec86bbf8c978ef4943b2ee8d9f65eeac",
+          "byte_count": 6348
         }
       ],
       "limitations": [
@@ -50,7 +54,9 @@
           "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
           "path": "experiments/r10/byoi/worker.mjs",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "sha256": "797818c1ade72c7e9afebfff1bdf1e94ec86bbf8c978ef4943b2ee8d9f65eeac",
+          "byte_count": 6348
         }
       ],
       "limitations": [
@@ -67,7 +73,9 @@
           "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
           "path": "experiments/r10/byoi/worker.mjs",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "sha256": "797818c1ade72c7e9afebfff1bdf1e94ec86bbf8c978ef4943b2ee8d9f65eeac",
+          "byte_count": 6348
         }
       ],
       "limitations": [
@@ -84,7 +92,9 @@
           "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
           "path": "experiments/r10/byoi/RECOVERY-RUNBOOK.md",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md",
+          "sha256": "b87e4a50e8f51a5d49e1aa66c10f0e5dc61510ce0673a166120b22a7f1e57e77",
+          "byte_count": 25393
         }
       ],
       "limitations": [
@@ -101,7 +111,9 @@
           "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
           "path": "experiments/r10/byoi/RECOVERY-RUNBOOK.md",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md",
+          "sha256": "b87e4a50e8f51a5d49e1aa66c10f0e5dc61510ce0673a166120b22a7f1e57e77",
+          "byte_count": 25393
         }
       ],
       "limitations": [
@@ -118,7 +130,9 @@
           "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
           "path": "experiments/r10/byoi/RECOVERY-RUNBOOK.md",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md",
+          "sha256": "b87e4a50e8f51a5d49e1aa66c10f0e5dc61510ce0673a166120b22a7f1e57e77",
+          "byte_count": 25393
         }
       ],
       "limitations": [
@@ -135,14 +149,18 @@
           "revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
           "path": "preflight.py",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/70a0d5d0b9b01023076039aedef4171a585e161b/preflight.py",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/preflight.py"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/preflight.py",
+          "sha256": "7d5af844407738b0833d42982b600c59f8b1155c1fea5bef0332bacef845bd65",
+          "byte_count": 10773
         },
         {
           "repository": "edh-project/edh-adr-preflight",
           "revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
           "path": "pr_preflight.py",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/70a0d5d0b9b01023076039aedef4171a585e161b/pr_preflight.py",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/pr_preflight.py"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/pr_preflight.py",
+          "sha256": "9d3330628b74f648417965051fa4e63a3eb0bf2016aa89ca5dfb915963d5eedc",
+          "byte_count": 2749
         }
       ],
       "limitations": [
@@ -187,7 +205,9 @@
           "revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
           "path": "docs/evidence/adr-live-matched-pair.md",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/70a0d5d0b9b01023076039aedef4171a585e161b/docs/evidence/adr-live-matched-pair.md",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/evidence/adr-live-matched-pair.md"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/evidence/adr-live-matched-pair.md",
+          "sha256": "4a72288e900d341c58a4a30cebc86c3fe038b8ff4f46dd50b5f19ffa1578df48",
+          "byte_count": 5847
         }
       ],
       "limitations": [
@@ -204,14 +224,18 @@
           "revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
           "path": "docs/research/r10/evidence/first-hosted/README.md",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/first-hosted/README.md",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/first-hosted/README.md"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/first-hosted/README.md",
+          "sha256": "0a27a4b1de9980a82b964f7102e9699696938523ff5083df1116c8a6ed2ad51e",
+          "byte_count": 3336
         },
         {
           "repository": "edh-project/edh-adr-preflight",
           "revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
           "path": "docs/research/r10/evidence/first-hosted/evidence.json",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/first-hosted/evidence.json",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/first-hosted/evidence.json"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/first-hosted/evidence.json",
+          "sha256": "3a6031f32ca878de40c382caa3884330c9c1315f1632932bfc2cf142761c6b36",
+          "byte_count": 22641
         },
         {
           "repository": "edh-project/edh-adr-preflight",
@@ -232,7 +256,9 @@
           "revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
           "path": "docs/research/r10/evidence/hosted-repeat/README.md",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/hosted-repeat/README.md",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/hosted-repeat/README.md"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/hosted-repeat/README.md",
+          "sha256": "40aaec6566c1a5320115ac85b2545746582819a6a5e0281699337bbbcf6439c0",
+          "byte_count": 1607
         }
       ],
       "limitations": [
@@ -267,7 +293,9 @@
           "revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
           "path": "docs/research/r10/README.md",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/README.md",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/README.md"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/README.md",
+          "sha256": "4e2f50b7825206a71a4070c2a9cf7e3a5cd14da462b3259e40d35b70f2e47e67",
+          "byte_count": 27836
         }
       ],
       "limitations": [
@@ -306,7 +334,9 @@
           "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
           "path": "experiments/r10/byoi/worker.mjs",
           "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
-          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs"
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "sha256": "797818c1ade72c7e9afebfff1bdf1e94ec86bbf8c978ef4943b2ee8d9f65eeac",
+          "byte_count": 6348
         }
       ],
       "limitations": [
