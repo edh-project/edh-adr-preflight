@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!preflight.py
+!schemas/
+!schemas/**
+!adr/
+!adr/**
+!scripts/
+!scripts/fixture_container.py
