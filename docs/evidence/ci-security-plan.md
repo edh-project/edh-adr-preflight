@@ -33,3 +33,29 @@ Run [46597114248](https://github.com/edh-project/edh-adr-preflight/actions/runs/
 Use Bandit 1.9.4 in an isolated CPython 3.12 environment with all seven wheel hashes pinned in `security/requirements.txt`. Hashes were checked against versioned [PyPI release metadata](https://pypi.org/project/bandit/1.9.4/) and corresponding dependencies' release pages. No source builds or floating dependencies. The job scans all tracked Python files, including tests and experimental scripts, without executing them. No rules skipped; ignore inline nosec directives. Publish sanitized file/line/rule/severity/confidence metadata, version/lock identity and scan results. HIGH findings and scanner errors block the check; LOW/MEDIUM are explicitly recorded and require triage before P0 acceptance. A synthetic unsafe subprocess invocation must trigger B602 HIGH and a nonzero scanner exit. It is never executed.
 
 This is static analysis, not proof of absence of vulnerabilities. Repository rulesets read returned an empty list; branch-protection API read returned HTTP 403 for the integration. No required-check enforcement or Dependabot activation is asserted; no repository settings changed. Keep the draft open.
+
+## P0.2 observed results and evidence preservation
+
+[Security CI 46598504430](https://github.com/edh-project/edh-adr-preflight/actions/runs/46598504430) and [fixture CI 46598504438](https://github.com/edh-project/edh-adr-preflight/actions/runs/46598504438) completed successfully. Head: `60d8e61e5e6b1f7727c2e566a18ee4de2ca766f9`; actual PR merge checkout: `4973c4b645aadd9eac5e06df030d0699b335a79a`, verified parents main `cccc245147798f50f5a3418d1bda15d5838e22ee` and candidate head. Both downloaded ZIP digests matched GitHub metadata and CRC validation passed.
+
+| Original artifact | ZIP SHA-256 | Archived original summary |
+| --- | --- | --- |
+| 15462382336 (Python SAST) | `875f91585865b0737e0321c7ddbad2ff9bc22a9f5e3ea498bef73920cdb85dbd` | [python-sast-summary.json](ci/46598504430/python-sast-summary.json) |
+| 15462642047 (workflow and secret checks) | `f0b415dc9793b5f0a7afd84e372649654cbaac0a1e241f8b634ee624ce051256` | [ci-security-summary.json](ci/46598504430/ci-security-summary.json) |
+
+The archived summaries match original ZIP member Git blob identities and SHA-256 values. SAST member SHA-256: `b2e2db7cc164883731a377ab875cbc6aaf9fc3effbb2591c3e49b6df5dba9c95`. Workflow member SHA-256: `3450daff79bb32b7ff458854fdf6a0b20370a46e2f6f046163202c680d54f425`. The original workflow summary's source_sast field remains pending because it describes P0.1 only; the separate SAST summary records P0.2. No historical report modified.
+
+Bandit scanned 11 Python files: 33 LOW, 0 MEDIUM, 0 HIGH. Its synthetic B602 HIGH control was detected. Actionlint, zizmor (0 findings), Gitleaks and both earlier negative controls passed. All downloads used the original route. No inference called.
+
+### Initial LOW finding triage
+
+| Rule | Count | Interpretation and residual risk |
+| --- | ---: | --- |
+| B404 | 7 | Subprocess imports warrant scrutiny; not a demonstrated exploit. Retain findings. |
+| B603 | 17 | Shell-free subprocess calls. Representative paths use argument arrays; Git object validation and operator-selected llama-server are distinct trust boundaries. Review executable provenance and arguments before production use. |
+| B607 | 7 | Non-absolute executable paths (git/sysctl). Trusted runner/operator PATH is an assumption, not a security guarantee; consider explicit executable resolution and sanitized environment in hardening backlog. |
+| B311 | 2 | Seeded PRNG shuffles experiment order, not credentials or cryptographic material. No cryptographic randomness claim. |
+
+This is initial category-level triage, not individual false-positive waivers or full manual security review. All 33 findings remain in the original report. No medium/high findings from this scanner is not proof of absence of vulnerabilities.
+
+**P0 implementation/runtime gate:** PASS at the tested revision. Repository-level required checks and Dependabot activation remain unverified; no branch protection or repository policy changes made. Full organizational enforcement acceptance remains pending. P1 integration can be developed on the draft independently, without treating those settings as established.
