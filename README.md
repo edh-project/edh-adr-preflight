@@ -57,7 +57,13 @@ These are historical Git snapshots and navigation aids, not equivalent live infr
 - [Report a reproducible technical finding](https://github.com/edh-project/edh-adr-preflight/issues/new/choose) — defects, test results and documentation corrections.
 - [Technical Review & Acceptance Case](https://github.com/edh-project/edh-adr-preflight/wiki/Technical-Review-and-Acceptance-Case) — current readiness, review questions and proposed evidence gates.
 
-Discussions and issues are public. Do not include confidential information. For reviewers already in contact with L B: L B has the author's direct contact details. For private communication, use your existing introduction or direct channel. Do not post sensitive details.
+### Restricted research documentation — access on request
+
+A separate private research archive contains detailed methodology, experimental history, architectural decision records, evidence provenance, engineering artifacts and documented limitations.
+
+**For a deeper technical review, please contact the author directly to request access to the private repository.** Access is granted individually, subject to the intended review and disclosure scope. If you already have a direct contact or introduction, please use that channel.
+
+Discussions and issues are public. Do not post confidential information or sensitive details in them.
 
 ## Architecture
 
