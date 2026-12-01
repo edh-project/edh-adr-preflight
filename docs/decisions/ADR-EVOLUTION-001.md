@@ -115,3 +115,7 @@ Disable experimental execution workflows, revoke associated credentials if appli
 - [P0.1 recovery](https://github.com/edh-project/edh-adr-preflight/tree/f2e736bbd7aaccd4fa5e028051d63afb0df803ee)
 
 **Architectural principle:** Intelligence is not authority. Isolation is not trust. Evidence is not authorization.
+
+## Subsequent decision — continuous security revalidation (2026-12-01)
+
+[ADR-SECURITY-001](ADR-SECURITY-001.md) extends this record with a continuous P0 security workstream, revision-bound acceptance, explicit remediation and revalidation triggers, and separate development versus final acceptance gates. The original retrospective record remains available at [1a7a537](https://github.com/edh-project/edh-adr-preflight/blob/1a7a537ee46d59349785d99176def5e9b26a3784/docs/decisions/ADR-EVOLUTION-001.md).
