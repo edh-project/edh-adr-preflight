@@ -60,3 +60,23 @@ Everything before it was an interesting demonstration of Level −1.
 - The word “independent” in the drafts means an external review attempt, not an established independent assurance authority. Access failures and unsupported claims remain part of the review record. The original review responses and formal finding dispositions belong in a separate evidence record; they are not reproduced here.
 - Checkov is a candidate external policy engine, not proof of Level 0. No external policy scan, remediation or maturity promotion is authorized by preserving these drafts. The frozen A0 implementation and its original evidence remain unchanged.
 - The drafts critique the project's assurance loop. They do not establish that the employer's actual Senior Staff role can be automated, or describe its internal practices.
+
+## Companion illustrations — reconstructed from the discussion
+
+The following SVGs reconstruct the original chat illustrations as versioned assets. They accompany the historical drafts and do not replace or modify their text. The graphics are conceptual or historical; no Level 0 acceptance is asserted.
+
+### Version 1 — proposed assurance scale
+
+![Author-defined security assurance scale, levels minus one through two](../assets/assurance-maturity-scale.svg)
+
+### Version 1 — observed image scan comparison
+
+![Historical blocking Trivy findings on Bookworm and Alpine](../assets/assurance-container-scan-comparison.svg)
+
+Source: [Bookworm run 46603913325](https://github.com/edh-project/edh-adr-preflight/actions/runs/46603913325) and [Alpine run 46604305032](https://github.com/edh-project/edh-adr-preflight/actions/runs/46604305032); original summaries at [A0, Bookworm](https://github.com/edh-project/edh-adr-preflight/blob/e02e04f8d9efdc839609ecfdac70c463b6ab9cd7/docs/evidence/ci/46603913325/platform-summary.json) and [A0, Alpine](https://github.com/edh-project/edh-adr-preflight/blob/e02e04f8d9efdc839609ecfdac70c463b6ab9cd7/docs/evidence/ci/46604305032/platform-summary.json). Both scans blocked their respective images; the later successful A0 run is a separate observation.
+
+### Version 2 — transition from circular to externally assessed assurance
+
+![Proposed transition from Level minus one to Level zero](../assets/assurance-level-transition.svg)
+
+External policy, cross-provider review, deterministic verification and human acceptance are proposed complementary controls. No policy engine, model consensus or author-controlled test alone establishes independent assurance.
