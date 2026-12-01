@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 758" width="680" height="758" role="img" aria-labelledby="title desc">
+<title id="title">EDH-PLATFORM-01 — Ephemeral secure execution platform</title>
+<desc id="desc">Proposed GitHub-hosted runner pipeline: security checks, Docker image build and scan, kind cluster bootstrap, Terraform-managed Kubernetes workload boundary, three fixture Jobs and authorization tests, evidence collection, Terraform destroy and cluster cleanup. No production credentials or live inference.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/></marker></defs>
+<rect width="680" height="758" fill="#fff" rx="12"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#243347" text-anchor="middle">
+<text x="340" y="28" font-size="19" font-weight="700">EDH-PLATFORM-01</text>
+<text x="340" y="48" font-size="12" fill="#64748b">Proposed architecture · not implemented</text>
+<rect x="172" y="64" width="336" height="48" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+<text x="340" y="94" font-size="17" font-weight="600">GitHub Pull Request</text>
+<path d="M340 112 V138" stroke="#64748b" marker-end="url(#arrow)"/>
+<rect x="14" y="142" width="652" height="571" rx="12" fill="#f8fafc" stroke="#64748b"/>
+<text x="340" y="166" font-size="16" font-weight="600">Ephemeral GitHub-hosted Linux runner</text>
+<rect x="30" y="186" width="294" height="64" rx="8" fill="#eef8f5" stroke="#319780"/>
+<text x="177" y="210" font-size="15" font-weight="600">Security gates</text><text x="177" y="232" font-size="12">Workflow · source · secret scanning</text>
+<rect x="356" y="186" width="294" height="64" rx="8" fill="#eef8f5" stroke="#319780"/>
+<text x="503" y="210" font-size="15" font-weight="600">Docker build and scan</text><text x="503" y="232" font-size="12">Non-root image · SBOM · image ID</text>
+<path d="M324 218 H356" stroke="#64748b" marker-end="url(#arrow)"/>
+<path d="M503 250 V266 H340 V280" fill="none" stroke="#64748b" marker-end="url(#arrow)"/>
+<rect x="30" y="284" width="620" height="48" rx="8" fill="#eef5fc" stroke="#4685bf"/>
+<text x="340" y="305" font-size="15" font-weight="600">Bootstrap kind cluster and load image</text><text x="340" y="321" font-size="11">Cluster bootstrap is separate from Terraform</text>
+<path d="M340 332 V350" stroke="#64748b" marker-end="url(#arrow)"/>
+<rect x="30" y="354" width="185" height="106" rx="8" fill="#f5f0fc" stroke="#8264c3"/>
+<text x="122.5" y="377" font-size="16" font-weight="600">Terraform</text><text x="122.5" y="399" font-size="12">Validate · Plan</text><text x="122.5" y="419" font-size="12">Apply · Verify</text><text x="122.5" y="439" font-size="12">Destroy after evidence</text>
+<path d="M215 407 H236" stroke="#8264c3" marker-end="url(#arrow)"/>
+<rect x="240" y="350" width="410" height="218" rx="9" fill="#eef5fc" stroke="#4685bf"/>
+<text x="445" y="374" font-size="15" font-weight="600">Kubernetes workload boundary</text>
+<text x="445" y="394" font-size="12">Namespace · RBAC · quota · Pod Security</text>
+<rect x="254" y="407" width="382" height="29" rx="5" fill="#eef8f5" stroke="#319780"/><text x="265" y="426" font-size="13" text-anchor="start">Clean</text><text x="625" y="426" font-size="13" text-anchor="end">ALLOW · exit 0</text>
+<rect x="254" y="442" width="382" height="29" rx="5" fill="#fff8ea" stroke="#c79548"/><text x="265" y="461" font-size="13" text-anchor="start">Conflict</text><text x="625" y="461" font-size="13" text-anchor="end">REVIEW · exit 2</text>
+<rect x="254" y="477" width="382" height="29" rx="5" fill="#fff1f1" stroke="#dc6262"/><text x="265" y="496" font-size="13" text-anchor="start">Incomplete</text><text x="625" y="496" font-size="13" text-anchor="end">REJECT · exit 3</text>
+<text x="445" y="528" font-size="12" font-weight="600">Authorization negative tests</text>
+<text x="445" y="546" font-size="11">Secrets · deployments · privileged pods: DENY</text>
+<text x="445" y="560" font-size="10">Network denial only if verified with a compatible CNI</text>
+<path d="M445 568 V586 H340 V599" fill="none" stroke="#64748b" marker-end="url(#arrow)"/>
+<rect x="30" y="603" width="620" height="46" rx="8" fill="#eef8f5" stroke="#319780"/>
+<text x="340" y="622" font-size="14" font-weight="600">Collect sanitized evidence before teardown</text>
+<text x="340" y="639" font-size="11">Reports · tool versions · SBOM · exit codes · policy assertions</text>
+<path d="M340 649 V662" stroke="#64748b" marker-end="url(#arrow)"/>
+<rect x="30" y="666" width="620" height="34" rx="7" fill="#f1f5f9" stroke="#64748b"/>
+<text x="340" y="688" font-size="13" font-weight="600">Terraform destroy → kind delete → record cleanup status</text>
+<text x="340" y="733" font-size="11" fill="#475569">Synthetic fixtures only · No live inference · No production credentials</text>
+<text x="340" y="748" font-size="11" fill="#475569">No separately provisioned cloud resources or paid runners</text>
+</g></svg>
