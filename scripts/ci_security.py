@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import tarfile
@@ -71,6 +72,30 @@ def install(name, directory, metadata):
 
 def run(args):
     return subprocess.run(args, capture_output=True, text=True, timeout=120)
+
+
+def secret_locations(report, snapshot):
+    """Return only allowlisted metadata; never return match, secret or fingerprint."""
+    raw = json.loads(report.read_text())
+    if not isinstance(raw, list) or not raw:
+        raise ValueError("Missing secret finding details")
+    root = snapshot.resolve()
+    locations = []
+    for item in raw:
+        rule = item["RuleID"]
+        source = Path(item["File"])
+        # Gitleaks can report absolute or source-relative paths.
+        candidate = source.resolve() if source.is_absolute() else (root / source).resolve()
+        if not candidate.is_relative_to(root) or not candidate.is_file():
+            raise ValueError("Unexpected finding path")
+        start, end = item["StartLine"], item["EndLine"]
+        if (not isinstance(rule, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", rule)
+                or type(start) is not int or type(end) is not int
+                or not 1 <= start <= end):
+            raise ValueError("Unexpected finding metadata")
+        locations.append({"rule": rule, "path": candidate.relative_to(root).as_posix(),
+                          "start_line": start, "end_line": end})
+    return sorted(locations, key=lambda x: (x["path"], x["start_line"], x["rule"]))
 
 
 def main():
@@ -156,10 +181,20 @@ def main():
                     target.parent.mkdir(parents=True, exist_ok=True)
                     with bundle.extractfile(member) as source:
                         target.write_bytes(source.read())
-            # Never publish raw secret scanner matches or reports.
+            # Raw report stays in the temporary directory, never uploaded.
+            raw_secret_report = root / "gitleaks-private.json"
             scan = run([binaries["gitleaks"], "dir", "--redact=100",
-                        "--no-banner", "--exit-code=23", str(snapshot)])
+                        "--no-banner", "--exit-code=23", "--report-format=json",
+                        "--report-path", str(raw_secret_report), str(snapshot)])
             record("gitleaks_tracked_tree", scan.returncode == 0, scan.returncode)
+            if scan.returncode == 23:
+                try:
+                    locations = secret_locations(raw_secret_report, snapshot)
+                    checks["gitleaks_tracked_tree"]["locations"] = locations
+                    checks["gitleaks_tracked_tree"]["finding_count"] = len(locations)
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    checks["gitleaks_tracked_tree"]["diagnostic_error"] = type(exc).__name__
+            raw_secret_report.unlink(missing_ok=True)
             # Locally generated, nonfunctional token-shaped fixture.
             seed = root / "secret-control"
             seed.mkdir()
