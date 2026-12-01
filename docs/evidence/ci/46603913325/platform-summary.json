@@ -1,0 +1,51 @@
+{
+  "passed": false,
+  "stage": "image_scan",
+  "tools": {
+    "kind": {
+      "release": "v0.33.0",
+      "sha256": "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d",
+      "attempts": [
+        {
+          "route": "release",
+          "exit_code": 0
+        }
+      ],
+      "verified_route": "release"
+    },
+    "trivy": {
+      "release": "v0.76.2",
+      "sha256": "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf",
+      "attempts": [
+        {
+          "route": "release",
+          "exit_code": 0
+        }
+      ],
+      "verified_route": "release"
+    }
+  },
+  "docker": {},
+  "jobs": {},
+  "base_image": "docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+  "node_image": "kindest/node:v1.35.8@sha256:07b2536e30b803ed61d1677a79df6115f798ce64c80f9e22f6ed45afd09323c0",
+  "cleanup": "not_required",
+  "scope": "synthetic fixtures only",
+  "network_policy": "not tested",
+  "terraform": "not implemented",
+  "commit": "f41ded47a6a08045927508b896d73e6d80209bb5",
+  "docker_version": "28.0.4",
+  "local_image_id": "sha256:8ce12eb527ffe527798991aeb10073654e930266ec8cb8cdf2b9af09ce725d95",
+  "image_size_bytes": 123685013,
+  "vulnerability_counts": {
+    "LOW": 119,
+    "HIGH": 100,
+    "MEDIUM": 160,
+    "UNKNOWN": 11,
+    "CRITICAL": 2
+  },
+  "trivy_version_and_db": "Version: 0.76.2\nVulnerability DB:\n  Version: 2\n  UpdatedAt: 2026-12-01 07:10:20.651039486 +0000 UTC\n  NextUpdate: 2026-12-02 07:10:20.651038988 +0000 UTC\n  DownloadedAt: 2026-12-01 08:06:34.403910866 +0000 UTC",
+  "sbom_components": 107,
+  "error_type": "ValueError",
+  "elapsed_seconds": 22.632
+}

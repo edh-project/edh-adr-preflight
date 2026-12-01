@@ -12,7 +12,7 @@ REPORT = Path("reports/platform-fixtures")
 IMAGE = "edh-preflight:p1"
 CLUSTER = "edh-p1"
 NAMESPACE = "edh-fixtures"
-BASE = "docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
+BASE = "docker.io/library/python:3.12-alpine3.24@sha256:e064671ca452259bab50e8e2c7bd896e39e9a343bb06ca25234adf6fe18d0fc7"
 NODE = "kindest/node:v1.35.8@sha256:07b2536e30b803ed61d1677a79df6115f798ce64c80f9e22f6ed45afd09323c0"
 TOOLS = {
     "kind": ("v0.33.0",
