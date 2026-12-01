@@ -23,7 +23,7 @@ P0 is a continuous security workstream, not a terminal project phase. Proceed wi
 | Increment | Required additional security evidence |
 | --- | --- |
 | P1.1 — Docker and kind | Base image digest and tool provenance; image vulnerability scan, SBOM, non-root execution and fixture regression; bounded cluster bootstrap. |
-| P1.2 — Terraform and isolation | Locked provider dependencies, IaC/configuration validation, plan review, scoped identities and permissions, state/credential handling, apply/verify/destroy evidence. |
+| P1.2 — Terraform and isolation | Locked provider dependencies, IaC/configuration validation, plan review, scoped identities and permissions; protect Terraform state and manage credentials securely; record the results of apply, verification and destroy. |
 | P1.3 — Runtime authorization | Negative tests for unauthorized secret reads, deployment creation and privileged pod admission; network denial only with a compatible CNI and observed enforcement. |
 | Future dedicated execution plane | Separate ADR/threat model and explicit host, hypervisor, guest, egress and resource isolation validation; no claim that kind proves microVM isolation. |
 
