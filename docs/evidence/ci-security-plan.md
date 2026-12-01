@@ -23,3 +23,13 @@ The PR check executes candidate code on a read-only ephemeral runner. It does no
 ## First execution and bounded recovery
 
 [Run 46593802942](https://github.com/edh-project/edh-adr-preflight/actions/runs/46593802942) failed before scanning: curl reported HTTP 618, followed by CalledProcessError. Its evidence artifact was uploaded successfully. No root cause is established. A subsequent increment adds the official public release-asset API as a fallback only after a transport failure, retaining the same SHA-256 checks and reporting per-tool download attempts. An integrity mismatch remains fatal. No scanner or negative control is bypassed.
+
+## P0.1 verified evidence (2026-12-01)
+
+Run [46597114248](https://github.com/edh-project/edh-adr-preflight/actions/runs/46597114248), artifact 15462400800: ZIP digest `f7eb0d4069064655a5f23ae550d9d565d28e244363e7e83126699db4e9da33fc` matched the API, CRC passed, all four members inspected. The report records checkout revision `0d3ae6e89b184024a34f0db8ec2d92d3556714df` (PR merge checkout, not the head SHA). Six active workflows, seven zizmor inputs including the template; zero zizmor findings, both negative controls detected, tracked-tree secret scan passed. All downloads used the original route; fallback untested.
+
+## P0.2 Python SAST
+
+Use Bandit 1.9.4 in an isolated CPython 3.12 environment with all seven wheel hashes pinned in `security/requirements.txt`. Hashes were checked against versioned [PyPI release metadata](https://pypi.org/project/bandit/1.9.4/) and corresponding dependencies' release pages. No source builds or floating dependencies. The job scans all tracked Python files, including tests and experimental scripts, without executing them. No rules skipped; ignore inline nosec directives. Publish sanitized file/line/rule/severity/confidence metadata, version/lock identity and scan results. HIGH findings and scanner errors block the check; LOW/MEDIUM are explicitly recorded and require triage before P0 acceptance. A synthetic unsafe subprocess invocation must trigger B602 HIGH and a nonzero scanner exit. It is never executed.
+
+This is static analysis, not proof of absence of vulnerabilities. Repository rulesets read returned an empty list; branch-protection API read returned HTTP 403 for the integration. No required-check enforcement or Dependabot activation is asserted; no repository settings changed. Keep the draft open.
