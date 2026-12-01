@@ -1,0 +1,22 @@
+{
+  "base": "dce9e0343554e7566c3bf00c9cb394c3324c53bb",
+  "head": "b538f91d4903e5028aa0d4a8ddcf6d81e90d3714",
+  "mode": "pr-structural-only",
+  "trusted_baseline_sha256": {
+    "adr/accepted/ADR-0001.md": "11f8b86897269d926bf9032687b6daef2b3f8aea978193e6a1d7babce2f1c015"
+  },
+  "results": [
+    {
+      "path": "adr/proposed/ADR-0005.md",
+      "sha256": "b257c5f6a98330f324c79be0f40c5129f8929ae69d55f1feb58c145896eabad4",
+      "decision": "REJECT",
+      "lint_errors": [
+        "Missing or duplicate section: Rollback",
+        "Unresolved placeholder"
+      ],
+      "semantic_review": "not run on hosted PR runner",
+      "execution_authorized": false
+    }
+  ],
+  "execution_authorized": false
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "mode": "fixture",
+  "candidate": "ADR-0002.md",
+  "source_sha256": {
+    "ADR-0001.md": "11f8b86897269d926bf9032687b6daef2b3f8aea978193e6a1d7babce2f1c015",
+    "ADR-0002.md": "982b9b9d9ce6e0146df3a8c04e4b48a5c8c6af5fe8638032fc99d90dddf2ea5d"
+  },
+  "policy_sha256": "01688e2b1f597743006ec4be982faa7db1725e12d008daf1abb3a25ad7eeb64c",
+  "reviews": [
+    {
+      "role": "triage",
+      "status": "ok",
+      "findings": [],
+      "model_requested": "fixture:triage",
+      "elapsed_seconds": 0
+    },
+    {
+      "role": "primary",
+      "status": "ok",
+      "findings": [],
+      "model_requested": "fixture:primary",
+      "elapsed_seconds": 0
+    }
+  ],
+  "lint_errors": [],
+  "execution_authorized": false,
+  "routing_reason": "primary only: low risk, no findings or errors",
+  "decision": "ALLOW",
+  "contract_candidate": {
+    "source_sha256": {
+      "ADR-0001.md": "11f8b86897269d926bf9032687b6daef2b3f8aea978193e6a1d7babce2f1c015",
+      "ADR-0002.md": "982b9b9d9ce6e0146df3a8c04e4b48a5c8c6af5fe8638032fc99d90dddf2ea5d"
+    },
+    "status": "draft",
+    "constraints_source": "human-authored ADR, not model output",
+    "human_approval_required": true,
+    "scope": {
+      "operation": "generate_patch",
+      "targets": [
+        "AWS",
+        "GCP"
+      ],
+      "repository_access": "read-only"
+    },
+    "constraints": [
+      "No production credentials",
+      "No direct deployment",
+      "Return patch for human review"
+    ],
+    "acceptance_checks": [
+      "Sandbox cannot read production credentials",
+      "Patch available for human review"
+    ]
+  }
+}
