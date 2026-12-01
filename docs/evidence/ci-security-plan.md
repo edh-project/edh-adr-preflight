@@ -19,3 +19,7 @@ The runner downloads version-specific Linux x64 releases of [actionlint v1.7.12]
 - CI artifact contains tool release identities, pinned archive digests, exit codes, workflow audit findings and a machine-readable summary.
 
 The PR check executes candidate code on a read-only ephemeral runner. It does not establish an immutable enforcement boundary; required checks and protected workflow changes must be configured separately. Offline audits do not validate upstream action ownership or advisories, and the scan is not a git-history audit. Python source SAST and triage of actual findings remain P0 follow-up work. No claims of passing these checks until a real CI run is inspected. No new inference runs or production infrastructure.
+
+## First execution and bounded recovery
+
+[Run 46593802942](https://github.com/edh-project/edh-adr-preflight/actions/runs/46593802942) failed before scanning: curl reported HTTP 618, followed by CalledProcessError. Its evidence artifact was uploaded successfully. No root cause is established. A subsequent increment adds the official public release-asset API as a fallback only after a transport failure, retaining the same SHA-256 checks and reporting per-tool download attempts. An integrity mismatch remains fatal. No scanner or negative control is bypassed.

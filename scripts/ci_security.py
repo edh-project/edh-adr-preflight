@@ -27,17 +27,37 @@ TOOLS = {
 }
 
 
-def install(name, directory):
+ASSET_API = {
+    "actionlint": "https://api.github.com/repos/rhysd/actionlint/releases/assets/384924896",
+    "zizmor": "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/780655958",
+    "gitleaks": "https://api.github.com/repos/gitleaks/gitleaks/releases/assets/378332058",
+}
+
+
+def install(name, directory, metadata):
     version, url, digest = TOOLS[name]
     archive = directory / f"{name}.tar.gz"
-    subprocess.run(
-        ["curl", "--fail", "--silent", "--show-error", "--location",
-         "--proto", "=https", "--proto-redir", "=https", "--max-time", "90",
-         "--retry", "2", "--output", str(archive), url],
-        check=True, timeout=300,
-    )
-    if hashlib.sha256(archive.read_bytes()).hexdigest() != digest:
-        raise ValueError(f"{name} release checksum mismatch")
+    attempts = metadata["download_attempts"] = []
+    # A second official route is allowed only after a transport failure.
+    # An integrity mismatch is fatal, not a reason to try different bytes.
+    for route, endpoint in (("release", url), ("asset_api", ASSET_API[name])):
+        print(f"Downloading {name} {version} via {route}", flush=True)
+        args = ["curl", "--fail", "--silent", "--show-error", "--location",
+                "--proto", "=https", "--proto-redir", "=https", "--max-time", "45",
+                "--output", str(archive)]
+        if route == "asset_api":
+            args += ["--header", "Accept: application/octet-stream"]
+        response = subprocess.run(args + [endpoint], check=False, timeout=60)
+        attempts.append({"route": route, "curl_exit_code": response.returncode})
+        if response.returncode != 0:
+            archive.unlink(missing_ok=True)
+            continue
+        if hashlib.sha256(archive.read_bytes()).hexdigest() != digest:
+            raise ValueError(f"{name} release checksum mismatch ({route})")
+        metadata["verified_route"] = route
+        break
+    else:
+        raise ValueError(f"{name} release download failed on both routes")
     with tarfile.open(archive, "r:gz") as bundle:
         members = [m for m in bundle.getmembers()
                    if m.isfile() and Path(m.name).name == name]
@@ -48,7 +68,6 @@ def install(name, directory):
             binary.write_bytes(source.read())
         binary.chmod(0o700)
     return str(binary)
-
 
 def run(args):
     return subprocess.run(args, capture_output=True, text=True, timeout=120)
@@ -73,7 +92,7 @@ def main():
     try:
         with tempfile.TemporaryDirectory(prefix="edh-ci-security-") as tmp:
             root = Path(tmp)
-            binaries = {name: install(name, root) for name in TOOLS}
+            binaries = {name: install(name, root, result["tools"][name]) for name in TOOLS}
             files = sorted(Path(".github/workflows").glob("*.y*ml"))
             template = Path("docs/examples/adr-live.private.yml")
             # actionlint checks active workflows; external shellcheck/pyflakes
