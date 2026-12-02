@@ -23,3 +23,9 @@ MVP: owner approves and transfers only an allowlisted disclosure package from th
 ## Acceptance
 
 All renderer tests pass; public reference tree matches; all generated files byte-match; CI confirms artifact upload. Keep the v1 preview immutable via its commit. Independent verifier review, private run/export attestation and any protected engineering gate remain separate pending work.
+
+## Visual presentation and future authorization (v2.1)
+
+The public Job Summary embeds all three checked-in SVGs using absolute raw URLs pinned to the exact rendering commit, followed by a navigation table and the detailed comparison. The summary is published only after validation, output comparison and artifact upload complete. The embedded images are also clickable permanent links. Browser-side rendering depends on GitHub's Markdown/image handling; the direct links remain available if an image is not rendered. The CI tests verify the generated Markdown links, not browser pixels.
+
+A public Job Summary is static shared content, not a per-viewer access-control surface. Do not implement role-dependent disclosure by hiding HTML, using private image URLs, or exposing private credentials. Future restricted detail must be served separately: a private GitHub repository with its own repository ACL, or an authenticated EDH gateway that validates the requesting user's identity and report-level authorization server-side on every request. Public report IDs are correlation handles only. A viewer's role in the public repository does not imply authorization to private evidence. Public navigation may eventually link to an approved access-request gateway; it must never embed restricted content. No such gateway or user-role authorization is implemented here.

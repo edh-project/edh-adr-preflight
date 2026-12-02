@@ -19,9 +19,11 @@ jobs:
           persist-credentials: false
       - name: Run public renderer regression controls
         run: python3 -m unittest discover -s docs/evidence/egtc -p 'test_v2.py' -v
+      - name: Test visual summary links
+        run: python3 -m unittest discover -s docs/evidence/egtc -p 'test_summary_v2.py' -v
       - name: Verify pinned public inventory and generate v2 outputs
         run: |
-          python3 docs/evidence/egtc/render_v2.py --input docs/evidence/egtc --output "$RUNNER_TEMP/egtc" --repo . --summary "$GITHUB_STEP_SUMMARY"
+          python3 docs/evidence/egtc/render_v2.py --input docs/evidence/egtc --output "$RUNNER_TEMP/egtc" --repo . --summary "$RUNNER_TEMP/egtc-detail.md"
           for file in err-dashboard.svg corpus-discrepancy.svg intermediate-results.svg corpus-comparison.md; do
             cmp "docs/evidence/egtc/$file" "$RUNNER_TEMP/egtc/$file" || exit 1
           done
@@ -31,3 +33,5 @@ jobs:
           path: ${{ runner.temp }}/egtc/
           if-no-files-found: error
           retention-days: 7
+      - name: Publish visual dashboard and navigation to Job Summary
+        run: python3 docs/evidence/egtc/summary_v2.py --detail "$RUNNER_TEMP/egtc-detail.md" --summary "$GITHUB_STEP_SUMMARY"
