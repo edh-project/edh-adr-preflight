@@ -1,23 +1,19 @@
-# Evidence-Gated Completion in Agentic SDLC — public ERR dashboard
+# Evidence-Gated Completion in Agentic SDLC — public ERR dashboard v2
 
 ![Historical reproduction dashboard](err-dashboard.svg)
 
-**Status:** public presentation candidate; origin is an operator-reported local historical run, not an authenticated export from the private evidence repository.
+[Corpus discrepancy details](corpus-discrepancy.svg) · [Intermediate result analysis](intermediate-results.svg) · [Corpus comparison table](corpus-comparison.md) · [v2 specification](SPECIFICATION.md)
 
-[Machine-readable disclosure manifest](manifest.json) · [Pinned public source revision](https://github.com/edh-project/edh-adr-preflight/tree/95d90a64ce972df0adbcbc18cb566d7fa1b41f0d)
+**Status:** historical operator-transcript preview, not an authenticated export from the private evidence repository. The dashboard displays the historical reported result; public CI independently checks the pinned public reference group sizes and disclosure consistency.
 
-The operator-reported run reproduced 11 contradicted checks and 5 unverified claims, alongside 17 matches. The historical reproduction passed; the bounded ERR acceptance gate blocked. The 2,770-byte absolute group-count discrepancy is a sum of report-level deviations, not a measurement of corrupted source bytes.
+## Corpus discrepancy
 
-| Contradiction category | Count |
-| --- | ---: |
-| Group byte counts | 4 |
-| File extension counts | 3 |
-| Internal consistency | 1 |
-| Source quotation discrepancies | 3 |
-| Unverified execution claims (separate from contradictions) | 5 |
+![Corpus discrepancy analysis](corpus-discrepancy.svg)
 
-## Disclosure boundary
+[View the comparison table](corpus-comparison.md) · [View intermediate result chart](intermediate-results.svg)
 
-Only allowlisted aggregates, an opaque historical report identifier and public Git references are published. No private source document, trace, private URL, credential or original provider report is included. A manifest digest identifies published bytes, not proof of origin or independent verification. A later owner-approved export from the actual report must be treated as a new publication, not retroactively represented by this preview.
+## Disclosure inputs
 
-The public CI candidate checks the internal consistency of the manifest, renders the dashboard and publishes a job summary. It cannot validate private evidence, authenticate provider-side computations, or grant engineering acceptance. No cross-repository credential is required. Historical reproduction and acceptance are distinct states.
+[Aggregate manifest](manifest.json) · [Corpus comparison JSON](corpus-comparison.json) · [Claim classification JSON](claims-summary.json) · [Pinned public source](https://github.com/edh-project/edh-adr-preflight/tree/95d90a64ce972df0adbcbc18cb566d7fa1b41f0d)
+
+No private raw evidence or credentials are published. The historical ERR acceptance gate and public rendering CI are distinct. The private exporter and automated delivery are not yet implemented. [Original v1 snapshot](https://github.com/edh-project/edh-adr-preflight/tree/d2ac1aca749411173e424f27abb93fab80427791/docs/evidence/egtc) remains immutable by reference.

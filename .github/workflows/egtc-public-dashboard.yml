@@ -15,13 +15,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - name: Validate public manifest and render dashboard
+      - name: Run public renderer regression controls
+        run: python3 -m unittest discover -s docs/evidence/egtc -p 'test_v2.py' -v
+      - name: Verify pinned public inventory and generate v2 outputs
         run: |
-          python3 docs/evidence/egtc/render_dashboard.py --manifest docs/evidence/egtc/manifest.json --svg "$RUNNER_TEMP/err-dashboard.svg" --summary "$GITHUB_STEP_SUMMARY"
-          cmp docs/evidence/egtc/err-dashboard.svg "$RUNNER_TEMP/err-dashboard.svg"
+          python3 docs/evidence/egtc/render_v2.py --input docs/evidence/egtc --output "$RUNNER_TEMP/egtc" --repo . --summary "$GITHUB_STEP_SUMMARY"
+          for file in err-dashboard.svg corpus-discrepancy.svg intermediate-results.svg corpus-comparison.md; do
+            cmp "docs/evidence/egtc/$file" "$RUNNER_TEMP/egtc/$file" || exit 1
+          done
       - uses: actions/upload-artifact@v4
         with:
-          name: egtc-public-dashboard
-          path: ${{ runner.temp }}/err-dashboard.svg
+          name: egtc-public-dashboard-v2
+          path: ${{ runner.temp }}/egtc/
+          if-no-files-found: error
           retention-days: 7
