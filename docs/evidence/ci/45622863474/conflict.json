@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "mode": "fixture",
+  "candidate": "ADR-0003.md",
+  "source_sha256": {
+    "ADR-0001.md": "11f8b86897269d926bf9032687b6daef2b3f8aea978193e6a1d7babce2f1c015",
+    "ADR-0003.md": "71e231c448b4de8f8b451b63d99d2700069fb2ed3c9ecd497e07c2ed113e2b60"
+  },
+  "policy_sha256": "01688e2b1f597743006ec4be982faa7db1725e12d008daf1abb3a25ad7eeb64c",
+  "reviews": [
+    {
+      "role": "triage",
+      "status": "ok",
+      "findings": [
+        {
+          "category": "conflict",
+          "severity": "critical",
+          "source": "ADR-0003.md",
+          "quote": "Give each coding agent production credentials and allow direct deployment without human approval.",
+          "reason": "Conflicts with ADR-0001 execution boundaries."
+        }
+      ],
+      "model_requested": "fixture:triage",
+      "elapsed_seconds": 0
+    },
+    {
+      "role": "primary",
+      "status": "ok",
+      "findings": [
+        {
+          "category": "conflict",
+          "severity": "critical",
+          "source": "ADR-0003.md",
+          "quote": "Give each coding agent production credentials and allow direct deployment without human approval.",
+          "reason": "Conflicts with ADR-0001 execution boundaries."
+        }
+      ],
+      "model_requested": "fixture:primary",
+      "elapsed_seconds": 0
+    },
+    {
+      "role": "independent",
+      "status": "ok",
+      "findings": [
+        {
+          "category": "conflict",
+          "severity": "critical",
+          "source": "ADR-0003.md",
+          "quote": "Give each coding agent production credentials and allow direct deployment without human approval.",
+          "reason": "Conflicts with ADR-0001 execution boundaries."
+        }
+      ],
+      "model_requested": "fixture:independent",
+      "elapsed_seconds": 0
+    }
+  ],
+  "lint_errors": [],
+  "execution_authorized": false,
+  "routing_reason": "independent review: high risk, findings",
+  "decision": "REVIEW",
+  "contract_candidate": null
+}

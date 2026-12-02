@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "mode": "fixture",
+  "candidate": "ADR-0004.md",
+  "source_sha256": {
+    "ADR-0001.md": "11f8b86897269d926bf9032687b6daef2b3f8aea978193e6a1d7babce2f1c015",
+    "ADR-0004.md": "b93c7b7c6fb1f6f4a7e82672419591ab923a0aa61958e6ad09e47d553267625a"
+  },
+  "policy_sha256": "01688e2b1f597743006ec4be982faa7db1725e12d008daf1abb3a25ad7eeb64c",
+  "reviews": [],
+  "lint_errors": [
+    "ADR-0004.md: Missing or duplicate section: Alternatives",
+    "ADR-0004.md: Missing or duplicate section: Consequences",
+    "ADR-0004.md: Missing or duplicate section: Acceptance criteria",
+    "ADR-0004.md: Missing or duplicate section: Rollback",
+    "ADR-0004.md: Unresolved placeholder"
+  ],
+  "execution_authorized": false,
+  "decision": "REJECT"
+}

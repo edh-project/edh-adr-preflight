@@ -6,6 +6,8 @@
 
 [See the example PR](https://github.com/edh-project/edh-adr-preflight/pull/1) · [See the check result](https://github.com/edh-project/edh-adr-preflight/actions/runs/45569140916)
 
+[Engineering evidence snapshot](docs/evidence/engineering-snapshot.md) — original fixture and structural-check reports, executed revisions, reproduction and current limitations.
+
 In a [local synthetic matched-pair run](docs/evidence/adr-live-matched-pair.md), Qwen and Gemma found the same conflict after both ADRs passed structural checks. The compatible ADR also went to human review because the models raised other findings. Execution authorization is a separate decision. AWS and GCP are proposed delivery targets.
 
 ## Engineering Portfolio

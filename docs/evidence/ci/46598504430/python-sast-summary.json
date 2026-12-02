@@ -1,0 +1,281 @@
+{
+  "passed": true,
+  "checks": {
+    "source_scan": {
+      "passed": true,
+      "exit_code": 1,
+      "policy": "HIGH blocks; LOW/MEDIUM recorded for triage; no suppressed rules"
+    },
+    "unsafe_python_rejected": {
+      "passed": true,
+      "exit_code": 1,
+      "finding_ids": [
+        "B404",
+        "B602"
+      ]
+    }
+  },
+  "commit": "4973c4b645aadd9eac5e06df030d0699b335a79a",
+  "python": "3.12.3",
+  "lock_sha256": "a9d25180e4108965bfd2d93f6c0d56ed4a2ff6d0e6205122f51fb9ae5e248c5f",
+  "versions": {
+    "bandit": "1.9.4",
+    "PyYAML": "6.0.3",
+    "stevedore": "5.6.0",
+    "rich": "14.3.3",
+    "markdown-it-py": "4.0.0",
+    "mdurl": "0.1.2",
+    "Pygments": "2.20.0"
+  },
+  "files": [
+    "experiments/r10/original-probe.py",
+    "experiments/r10/report.py",
+    "experiments/r10/runner.py",
+    "local_evidence.py",
+    "local_preflight.py",
+    "pr_preflight.py",
+    "preflight.py",
+    "scripts/ci_security.py",
+    "scripts/python_sast.py",
+    "summary.py",
+    "tests/test_preflight.py"
+  ],
+  "findings": [
+    {
+      "filename": "./experiments/r10/original-probe.py",
+      "line_number": 3,
+      "test_id": "B404",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./experiments/r10/original-probe.py",
+      "line_number": 26,
+      "test_id": "B607",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./experiments/r10/original-probe.py",
+      "line_number": 26,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./experiments/r10/original-probe.py",
+      "line_number": 29,
+      "test_id": "B311",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./experiments/r10/runner.py",
+      "line_number": 3,
+      "test_id": "B404",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./experiments/r10/runner.py",
+      "line_number": 81,
+      "test_id": "B607",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./experiments/r10/runner.py",
+      "line_number": 81,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./experiments/r10/runner.py",
+      "line_number": 93,
+      "test_id": "B311",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./local_evidence.py",
+      "line_number": 11,
+      "test_id": "B404",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./local_evidence.py",
+      "line_number": 96,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./local_evidence.py",
+      "line_number": 97,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./local_evidence.py",
+      "line_number": 100,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./local_preflight.py",
+      "line_number": 15,
+      "test_id": "B404",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./local_preflight.py",
+      "line_number": 36,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./local_preflight.py",
+      "line_number": 42,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./local_preflight.py",
+      "line_number": 73,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./local_preflight.py",
+      "line_number": 124,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./pr_preflight.py",
+      "line_number": 6,
+      "test_id": "B404",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./pr_preflight.py",
+      "line_number": 12,
+      "test_id": "B607",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./pr_preflight.py",
+      "line_number": 12,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./scripts/ci_security.py",
+      "line_number": 6,
+      "test_id": "B404",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./scripts/ci_security.py",
+      "line_number": 50,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./scripts/ci_security.py",
+      "line_number": 73,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./scripts/ci_security.py",
+      "line_number": 79,
+      "test_id": "B607",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./scripts/ci_security.py",
+      "line_number": 79,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./scripts/ci_security.py",
+      "line_number": 148,
+      "test_id": "B607",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./scripts/ci_security.py",
+      "line_number": 148,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./scripts/python_sast.py",
+      "line_number": 6,
+      "test_id": "B404",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./scripts/python_sast.py",
+      "line_number": 17,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./scripts/python_sast.py",
+      "line_number": 47,
+      "test_id": "B607",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./scripts/python_sast.py",
+      "line_number": 47,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./scripts/python_sast.py",
+      "line_number": 52,
+      "test_id": "B607",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    },
+    {
+      "filename": "./scripts/python_sast.py",
+      "line_number": 52,
+      "test_id": "B603",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    }
+  ],
+  "counts": {
+    "LOW": 33,
+    "MEDIUM": 0,
+    "HIGH": 0
+  }
+}
