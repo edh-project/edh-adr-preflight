@@ -1,0 +1,27 @@
+name: EGTC public disclosure dashboard
+on:
+  push:
+    branches: [main, research/egtc-public-dashboard-20261202]
+    paths:
+      - 'docs/evidence/egtc/**'
+      - '.github/workflows/egtc-public-dashboard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate public manifest and render dashboard
+        run: |
+          python3 docs/evidence/egtc/render_dashboard.py --manifest docs/evidence/egtc/manifest.json --svg "$RUNNER_TEMP/err-dashboard.svg" --summary "$GITHUB_STEP_SUMMARY"
+          cmp docs/evidence/egtc/err-dashboard.svg "$RUNNER_TEMP/err-dashboard.svg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: egtc-public-dashboard
+          path: ${{ runner.temp }}/err-dashboard.svg
+          retention-days: 7

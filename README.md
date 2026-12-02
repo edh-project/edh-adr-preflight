@@ -22,6 +22,10 @@ Architecture · Execution Governance · Engineering Evidence · Research Portfol
 | [Technical Review & Acceptance Case](https://github.com/edh-project/edh-adr-preflight/wiki/Technical-Review-and-Acceptance-Case) | Proposed end-to-end scenario, feedback questions and acceptance gates |
 | [Technical Discussion & Feedback](https://github.com/edh-project/edh-adr-preflight/discussions/3) | Pinned discussion for architecture, reuse and acceptance criteria |
 
+### Evidence-Gated Completion in Agentic SDLC (ERR follow-up)
+
+[Public historical reproduction dashboard](docs/evidence/egtc/README.md) — bounded, operator-reported ERR metrics; the historical reproduction passed while the acceptance gate remained blocked. Private evidence is not exposed. Public CI verifies disclosure consistency only.
+
 ### What is implemented versus proposed
 
 | Capability | Readiness / evidence |
