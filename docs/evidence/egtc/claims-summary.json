@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "report_id": "EGTC-01-20261202T052802716444Z",
+  "contradiction_types": {
+    "group_byte_count": 4,
+    "extension_count": 3,
+    "internal_consistency": 1,
+    "quotation": 3
+  },
+  "unverified_types": {
+    "execution_claim": 5
+  }
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1338" viewBox="0 0 840 1338" role="img" aria-labelledby="title desc">
+<title id="title">EGTC — Position in the EDH Architecture</title>
+<desc id="desc">Five conceptual layers: MEDI, ERR, EDC, EGTC, and Capability-Based Evidence Access. The EGTC engineering acceptance layer is highlighted.</desc>
+<rect x="1" y="1" width="838" height="1336" rx="24" fill="#fafafa" stroke="#e2e2e2" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="24" y="24" width="792" height="222" rx="17" fill="#ffffff" stroke="#e5e5e5" stroke-width="1.5"/>
+<text x="51" y="71" font-size="25" fill="#626262" font-weight="400">Layer 1 — Evidence Acquisition</text>
+<text x="51" y="127" font-size="39" fill="#141414" font-weight="700">MEDI</text>
+<text x="51" y="179" font-size="29" fill="#141414" font-weight="700">Model-Agnostic Evidence Discovery Interface</text>
+<text x="51" y="222" font-size="26" fill="#555555" font-weight="400">Can the agent obtain the required evidence?</text>
+<path d="M420 256 V278 M411 269 L420 278 L429 269" fill="none" stroke="#666666" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="288" width="792" height="222" rx="17" fill="#ffffff" stroke="#e5e5e5" stroke-width="1.5"/>
+<text x="51" y="335" font-size="25" fill="#626262" font-weight="400">Layer 2 — Evidence Integrity</text>
+<text x="51" y="391" font-size="39" fill="#141414" font-weight="700">ERR</text>
+<text x="51" y="443" font-size="29" fill="#141414" font-weight="700">Evidence Retrieval Reliability</text>
+<text x="51" y="486" font-size="26" fill="#555555" font-weight="400">Does the retrieved evidence match the original?</text>
+<path d="M420 520 V542 M411 533 L420 542 L429 533" fill="none" stroke="#666666" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="552" width="792" height="222" rx="17" fill="#ffffff" stroke="#e5e5e5" stroke-width="1.5"/>
+<text x="51" y="599" font-size="25" fill="#626262" font-weight="400">Layer 3 — Epistemic Assurance</text>
+<text x="51" y="655" font-size="39" fill="#141414" font-weight="700">EDC</text>
+<text x="51" y="707" font-size="29" fill="#141414" font-weight="700">Epistemic Decision Contract</text>
+<text x="51" y="750" font-size="26" fill="#555555" font-weight="400">Is the evidence sufficient for the decision?</text>
+<path d="M420 784 V806 M411 797 L420 806 L429 797" fill="none" stroke="#666666" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="816" width="792" height="222" rx="17" fill="#ffffff" stroke="#a85a12" stroke-width="3"/>
+<text x="51" y="863" font-size="25" fill="#626262" font-weight="400">Layer 4 — Engineering Acceptance</text>
+<text x="51" y="919" font-size="39" fill="#141414" font-weight="700">EGTC</text>
+<text x="51" y="971" font-size="29" fill="#141414" font-weight="700">Evidence-Gated Task Completion</text>
+<text x="51" y="1014" font-size="26" fill="#555555" font-weight="400">Is task completion independently supported?</text>
+<path d="M420 1048 V1070 M411 1061 L420 1070 L429 1061" fill="none" stroke="#666666" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="1080" width="792" height="222" rx="17" fill="#ffffff" stroke="#e5e5e5" stroke-width="1.5"/>
+<text x="51" y="1127" font-size="25" fill="#626262" font-weight="400">Layer 5 — Controlled Evidence Disclosure</text>
+<text x="51" y="1185" font-size="32" fill="#141414" font-weight="700">Capability-Based Evidence Access</text>
+<text x="51" y="1236" font-size="26" fill="#555555" font-weight="400">Who is authorized to access evidence</text>
+<text x="51" y="1270" font-size="26" fill="#555555" font-weight="400">and make decisions?</text>
+</g>
+</svg>

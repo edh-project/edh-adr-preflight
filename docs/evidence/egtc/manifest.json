@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "report_id": "EGTC-01-20261202T052802716444Z",
+  "origin": "operator-transcript-preview",
+  "reference_commit": "95d90a64ce972df0adbcbc18cb566d7fa1b41f0d",
+  "reference_tree": "42c09b195e1e176384036383e70db06da11c5b84",
+  "historical_reproduction": "PASS",
+  "acceptance_gate": "BLOCKED",
+  "regression_controls": {
+    "passed": 10,
+    "total": 10
+  },
+  "counts": {
+    "MATCH": 17,
+    "CONTRADICTED": 11,
+    "UNVERIFIED": 5
+  },
+  "contradiction_types": {
+    "group_byte_count": 4,
+    "extension_count": 3,
+    "internal_consistency": 1,
+    "quotation": 3
+  },
+  "unverified_types": {
+    "execution_claim": 5
+  },
+  "absolute_group_delta_bytes": 2770,
+  "signed_group_delta_bytes": 0
+}

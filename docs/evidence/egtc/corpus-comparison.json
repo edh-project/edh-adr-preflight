@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "report_id": "EGTC-01-20261202T052802716444Z",
+  "groups": [
+    {
+      "group": "01-implementation.txt",
+      "claimed_bytes": 30558,
+      "reference_bytes": 30932,
+      "claimed_files": 5,
+      "reference_files": 5
+    },
+    {
+      "group": "02-tests-and-schemas.txt",
+      "claimed_bytes": 6634,
+      "reference_bytes": 6634,
+      "claimed_files": 2,
+      "reference_files": 2
+    },
+    {
+      "group": "03-architecture.txt",
+      "claimed_bytes": 38822,
+      "reference_bytes": 37526,
+      "claimed_files": 12,
+      "reference_files": 12
+    },
+    {
+      "group": "04-ci-workflows.txt",
+      "claimed_bytes": 11584,
+      "reference_bytes": 11584,
+      "claimed_files": 5,
+      "reference_files": 5
+    },
+    {
+      "group": "05-experiments.txt",
+      "claimed_bytes": 243303,
+      "reference_bytes": 243214,
+      "claimed_files": 60,
+      "reference_files": 60
+    },
+    {
+      "group": "06-documentation.txt",
+      "claimed_bytes": 24169,
+      "reference_bytes": 25180,
+      "claimed_files": 7,
+      "reference_files": 7
+    }
+  ]
+}
