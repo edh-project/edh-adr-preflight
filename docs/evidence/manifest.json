@@ -1,0 +1,347 @@
+{
+  "schema_version": "2.0",
+  "title": "Model-Agnostic Evidence Discovery Interface (MEDI)",
+  "snapshot_date": "2026-11-29",
+  "scope": "Curated navigation, not complete evidence inventory or independent attestation",
+  "navigation_revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
+  "byoi_revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
+  "entries": [
+    {
+      "id": "R10-BYOI-E01",
+      "observation": "HMAC v2 binds timestamp, nonce, method, path, body and bearer digest",
+      "evidence_type": "source_code",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
+          "path": "experiments/r10/byoi/worker.mjs",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "sha256": "797818c1ade72c7e9afebfff1bdf1e94ec86bbf8c978ef4943b2ee8d9f65eeac",
+          "byte_count": 6348
+        }
+      ],
+      "limitations": [
+        "Source only; authenticated runtime acceptance not established."
+      ]
+    },
+    {
+      "id": "R10-BYOI-E02",
+      "observation": "Diagnostic and benchmark gate selection; unknown gate fails closed",
+      "evidence_type": "source_code",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
+          "path": "experiments/r10/byoi/worker.mjs",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "sha256": "797818c1ade72c7e9afebfff1bdf1e94ec86bbf8c978ef4943b2ee8d9f65eeac",
+          "byte_count": 6348
+        }
+      ],
+      "limitations": [
+        "Source only; live gate isolation not established."
+      ]
+    },
+    {
+      "id": "R10-BYOI-E03",
+      "observation": "Transactional nonce rejection and nine-admission cap per selected object",
+      "evidence_type": "source_code",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
+          "path": "experiments/r10/byoi/worker.mjs",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "sha256": "797818c1ade72c7e9afebfff1bdf1e94ec86bbf8c978ef4943b2ee8d9f65eeac",
+          "byte_count": 6348
+        }
+      ],
+      "limitations": [
+        "Deployed persistence not established."
+      ]
+    },
+    {
+      "id": "R10-BYOI-E04",
+      "observation": "Bounded private VPC forwarding and request/response limits",
+      "evidence_type": "source_code",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
+          "path": "experiments/r10/byoi/worker.mjs",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "sha256": "797818c1ade72c7e9afebfff1bdf1e94ec86bbf8c978ef4943b2ee8d9f65eeac",
+          "byte_count": 6348
+        }
+      ],
+      "limitations": [
+        "Private transport success not established."
+      ]
+    },
+    {
+      "id": "R10-BYOI-E05",
+      "observation": "Worker deployment and binding configuration reported by operator",
+      "evidence_type": "operator_report",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
+          "path": "experiments/r10/byoi/RECOVERY-RUNBOOK.md",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md",
+          "sha256": "b87e4a50e8f51a5d49e1aa66c10f0e5dc61510ce0673a166120b22a7f1e57e77",
+          "byte_count": 25393
+        }
+      ],
+      "limitations": [
+        "Historical transcript; not independent attestation or current state."
+      ]
+    },
+    {
+      "id": "R10-BYOI-E06",
+      "observation": "Unsigned ingress request reported rejected with HTTP 403",
+      "evidence_type": "operator_report",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
+          "path": "experiments/r10/byoi/RECOVERY-RUNBOOK.md",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md",
+          "sha256": "b87e4a50e8f51a5d49e1aa66c10f0e5dc61510ce0673a166120b22a7f1e57e77",
+          "byte_count": 25393
+        }
+      ],
+      "limitations": [
+        "Negative test only; no authenticated end-to-end inference."
+      ]
+    },
+    {
+      "id": "R10-BYOI-E07",
+      "observation": "Recovery procedure and missing backup inventory",
+      "evidence_type": "documentation",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
+          "path": "experiments/r10/byoi/RECOVERY-RUNBOOK.md",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/RECOVERY-RUNBOOK.md",
+          "sha256": "b87e4a50e8f51a5d49e1aa66c10f0e5dc61510ce0673a166120b22a7f1e57e77",
+          "byte_count": 25393
+        }
+      ],
+      "limitations": [
+        "Blank-machine restoration not demonstrated."
+      ]
+    },
+    {
+      "id": "ADR-SOURCE",
+      "observation": "Preflight and trusted-base PR admission implementation",
+      "evidence_type": "source_code",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
+          "path": "preflight.py",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/70a0d5d0b9b01023076039aedef4171a585e161b/preflight.py",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/preflight.py",
+          "sha256": "7d5af844407738b0833d42982b600c59f8b1155c1fea5bef0332bacef845bd65",
+          "byte_count": 10773
+        },
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
+          "path": "pr_preflight.py",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/70a0d5d0b9b01023076039aedef4171a585e161b/pr_preflight.py",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/pr_preflight.py",
+          "sha256": "9d3330628b74f648417965051fa4e63a3eb0bf2016aa89ca5dfb915963d5eedc",
+          "byte_count": 2749
+        }
+      ],
+      "limitations": [
+        "Source inspection is not runtime or semantic correctness proof."
+      ]
+    },
+    {
+      "id": "ADR-CI-FIXTURE",
+      "observation": "Public fixture CI run",
+      "evidence_type": "workflow_record",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "url": "https://github.com/edh-project/edh-adr-preflight/actions/runs/45622863474"
+        }
+      ],
+      "limitations": [
+        "Fixture reports, not live inference. Logs/artifacts may be inaccessible."
+      ]
+    },
+    {
+      "id": "ADR-CI-REJECT",
+      "observation": "Public expected structural rejection example",
+      "evidence_type": "workflow_record",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "url": "https://github.com/edh-project/edh-adr-preflight/actions/runs/45569140916"
+        }
+      ],
+      "limitations": [
+        "Synthetic rejection example; does not establish all security properties."
+      ]
+    },
+    {
+      "id": "ADR-LIVE-PAIR",
+      "observation": "Published local matched-pair model review",
+      "evidence_type": "author_report",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
+          "path": "docs/evidence/adr-live-matched-pair.md",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/70a0d5d0b9b01023076039aedef4171a585e161b/docs/evidence/adr-live-matched-pair.md",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/evidence/adr-live-matched-pair.md",
+          "sha256": "4a72288e900d341c58a4a30cebc86c3fe038b8ff4f46dd50b5f19ffa1578df48",
+          "byte_count": 5847
+        }
+      ],
+      "limitations": [
+        "Small synthetic corpus; not independent replication."
+      ]
+    },
+    {
+      "id": "R10-HOSTED-1",
+      "observation": "Published first hosted inference experiment and run",
+      "evidence_type": "author_report",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
+          "path": "docs/research/r10/evidence/first-hosted/README.md",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/first-hosted/README.md",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/first-hosted/README.md",
+          "sha256": "0a27a4b1de9980a82b964f7102e9699696938523ff5083df1116c8a6ed2ad51e",
+          "byte_count": 3336
+        },
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
+          "path": "docs/research/r10/evidence/first-hosted/evidence.json",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/first-hosted/evidence.json",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/first-hosted/evidence.json",
+          "sha256": "3a6031f32ca878de40c382caa3884330c9c1315f1632932bfc2cf142761c6b36",
+          "byte_count": 22641
+        },
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "url": "https://github.com/edh-project/edh-adr-preflight/actions/runs/45980022896"
+        }
+      ],
+      "limitations": [
+        "Distinguish workflow summary, author-reported values and independently recomputed trial data."
+      ]
+    },
+    {
+      "id": "R10-HOSTED-REPEAT",
+      "observation": "Published hosted repeatability report",
+      "evidence_type": "author_report",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
+          "path": "docs/research/r10/evidence/hosted-repeat/README.md",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/hosted-repeat/README.md",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/evidence/hosted-repeat/README.md",
+          "sha256": "40aaec6566c1a5320115ac85b2545746582819a6a5e0281699337bbbcf6439c0",
+          "byte_count": 1607
+        }
+      ],
+      "limitations": [
+        "Repeated development cases; repeatability does not imply correctness."
+      ]
+    },
+    {
+      "id": "R08-MCP",
+      "observation": "Standalone governed MCP synthetic reference and acceptance run",
+      "evidence_type": "workflow_record",
+      "sources": [
+        {
+          "repository": "edh-project/edh-mcp",
+          "url": "https://github.com/edh-project/edh-mcp"
+        },
+        {
+          "repository": "edh-project/edh-mcp",
+          "url": "https://github.com/edh-project/edh-mcp/actions/runs/45615956732"
+        }
+      ],
+      "limitations": [
+        "Synthetic PoC; linked repository root is mutable. Not production authorization or integrated acceptance."
+      ]
+    },
+    {
+      "id": "R10-PROPOSAL",
+      "observation": "Research proposal concerning architectural governance economics",
+      "evidence_type": "proposal",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "70a0d5d0b9b01023076039aedef4171a585e161b",
+          "path": "docs/research/r10/README.md",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/README.md",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/70a0d5d0b9b01023076039aedef4171a585e161b/docs/research/r10/README.md",
+          "sha256": "4e2f50b7825206a71a4070c2a9cf7e3a5cd14da462b3259e40d35b70f2e47e67",
+          "byte_count": 27836
+        }
+      ],
+      "limitations": [
+        "Economic and organizational outcomes are hypotheses, not measured savings."
+      ]
+    },
+    {
+      "id": "ROADMAP",
+      "observation": "Engineering roadmap and research portfolio",
+      "evidence_type": "documentation",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "url": "https://github.com/edh-project/edh-adr-preflight/wiki/Engineering-Evidence-and-Development-Roadmap"
+        },
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "url": "https://github.com/edh-project/edh-adr-preflight/wiki/A-SDLC-Research-Portfolio"
+        }
+      ],
+      "limitations": [
+        "Wiki mutable; historical acceptance claims may lack public underlying records."
+      ]
+    },
+    {
+      "id": "BYOI-PR",
+      "observation": "Experimental BYOI pull request",
+      "evidence_type": "documentation",
+      "sources": [
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "url": "https://github.com/edh-project/edh-adr-preflight/pull/10"
+        },
+        {
+          "repository": "edh-project/edh-adr-preflight",
+          "revision": "e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a",
+          "path": "experiments/r10/byoi/worker.mjs",
+          "url": "https://github.com/edh-project/edh-adr-preflight/blob/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "raw_url": "https://raw.githubusercontent.com/edh-project/edh-adr-preflight/e7cb6c0d04ba32ed7fe93a80e1d55c087f31221a/experiments/r10/byoi/worker.mjs",
+          "sha256": "797818c1ade72c7e9afebfff1bdf1e94ec86bbf8c978ef4943b2ee8d9f65eeac",
+          "byte_count": 6348
+        }
+      ],
+      "limitations": [
+        "PR status mutable; pinned source is experimental, not evidence of merged or deployed functionality."
+      ]
+    }
+  ]
+}
