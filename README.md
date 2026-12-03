@@ -24,11 +24,11 @@ Architecture · Execution Governance · Engineering Evidence · Research Portfol
 
 ### Public research engagement
 
-[![Project engagement — published weekly bands](https://raw.githubusercontent.com/edh-project/edh-adr-preflight/refs/heads/docs/analytics-methodology/docs/engagement/engagement-overview.svg)](https://github.com/edh-project/edh-adr-preflight/tree/docs/analytics-methodology/docs/engagement)
+[![Project engagement — published weekly totals](https://raw.githubusercontent.com/edh-project/edh-adr-preflight/refs/heads/docs/analytics-methodology/docs/engagement/engagement-overview.svg?v=aggregate4)](https://github.com/edh-project/edh-adr-preflight/tree/docs/analytics-methodology/docs/engagement)
 
-[Full public engagement report](https://github.com/edh-project/edh-adr-preflight/tree/docs/analytics-methodology/docs/engagement) · [Machine-readable weekly releases](https://github.com/edh-project/edh-adr-preflight/blob/docs/analytics-methodology/docs/engagement/public-metrics.json) · [Research portal](https://edh-research-engagement-v1.daniel-7cf.workers.dev/)
+[Full public engagement report](https://github.com/edh-project/edh-adr-preflight/tree/docs/analytics-methodology/docs/engagement) · [Legacy weekly bands](https://github.com/edh-project/edh-adr-preflight/blob/docs/analytics-methodology/docs/engagement/public-metrics.json) · [Exact weekly totals](https://github.com/edh-project/edh-adr-preflight/blob/docs/analytics-methodology/docs/engagement/aggregate-metrics.json) · [Research portal](https://edh-research-engagement-v1.daniel-7cf.workers.dev/)
 
-The report uses privacy-aware, immutable weekly traffic bands. Not reported does not mean zero. Clone and view counts do not establish human identity or external endorsement. Portal event-level data is not published. Report refresh and numerical release cadence are separate.
+The report uses privacy-aware, immutable weekly repository totals and legacy traffic bands. Not reported does not mean zero. Clone and view counts do not establish human identity or external endorsement. Portal event-level data is not published. Report refresh and numerical release cadence are separate.
 
 ### What is implemented versus proposed
 
