@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "weeks": [
+    {
+      "schema_version": 1,
+      "period_start": "2026-11-23",
+      "period_end": "2026-11-29",
+      "views": 163,
+      "clones": 1077,
+      "clone_groups": [
+        90,
+        550,
+        437
+      ]
+    }
+  ]
+}
