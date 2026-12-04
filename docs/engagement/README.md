@@ -47,3 +47,7 @@ Only released weekly records appear in the [machine-readable report](public-metr
 ## Publication note
 
 The 23–29 November release is a manual, owner-attested projection of a local GitHub Traffic snapshot, collected on 2 December 2026. No independent retrieval of the private input was performed for this publication. Daily automated delivery is not yet verified. First-party event statistics are not released. Exact aggregate release and grouped clone activity are owner-approved under the revised policy; based on the same operator-supplied snapshot.
+
+## Analytics Center and technical review
+
+[Public Analytics Center — engagement and credential-management overview](../analytics-center/README.md). Scoped technical evaluation may be requested through the maintainer; operational details remain private.

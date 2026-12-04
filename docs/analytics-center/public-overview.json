@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-04",
+  "scope": "public_review_overview",
+  "analytics": {
+    "period_start": "2026-11-23",
+    "period_end": "2026-11-29",
+    "views": 163,
+    "clones": 1077,
+    "origin": "previously_released_owner_attested_weekly_aggregate",
+    "publication": "existing_manual_release",
+    "delivery": "not_verified"
+  },
+  "credential_management": {
+    "implementation": "candidate",
+    "synthetic_ci": "passed",
+    "live_acceptance": "not_verified",
+    "operational_inventory": "withheld"
+  },
+  "review": {
+    "access": "owner_approval_required",
+    "private_repository": "https://github.com/edh-project/edh-project-analytics"
+  }
+}
