@@ -1,15 +1,29 @@
 # EDH R10 BYOI — Disaster Recovery and Operator Runbook
 
-**Updated:** 2026-11-28. **Status:** partially deployed, NOT end-to-end verified. This file intentionally contains **no credentials**. It is the durable handoff for a replacement Mac, lost disk, or lost ChatGPT session. Do not treat historical timestamps, paths, or statuses as current.
+**Updated:** 2026-12-10. **Status:** bounded live BYOI diagnostic PASS; full benchmark not run; admission closed. This file intentionally contains **no credentials**. It is the durable handoff for a replacement Mac, lost disk, or lost ChatGPT session. Do not treat historical timestamps, paths, or statuses as current.
 
-## Architecture and resource inventory
+## Current acceptance checkpoint — 2026-12-10
+
+**Decision: bounded live BYOI diagnostic PASS; maintenance subtask 5 accepted by owner.** Evidence: owner-supplied terminal output on 2026-12-10 (Israel local time), not an independently executed CI run. Historical November sections below describe earlier states; this checkpoint supersedes their pending diagnostic status.
+
+- Direct local model inference: HTTP 200; 0.282 s. Authenticated local gateway inference: HTTP 200, 176 input + 19 output tokens.
+- Existing VPC service updated in place from hostname `localhost` to explicit IPv4 `127.0.0.1`, HTTP port 8093; same service and tunnel IDs verified by readback. Earlier tunnel logs showed attempted connections to IPv6 loopback while gateway bound IPv4 only.
+- Signed diagnostic through the existing Worker, nonce gate, private VPC, tunnel, gateway and Qwen: HTTP 200, one choice, 180 input + 32 output tokens, 1.693 s wall time. Exact signed replay returned HTTP 409.
+- Temporary admission deadline reset to a past date; unsigned follow-up returned HTTP 503 `{"error":"admission closed"}`. Temporary gateway stopped. Existing HMAC and gateway credentials retained; no new token, resource, quota reset or permission expansion.
+- The successful run used curl rather than Python urllib. Earlier urllib HTTP 403/1010 was not causally isolated; no Cloudflare protection was disabled.
+- The workers.dev route remains reachable but admission is closed. Route removal/redeployment was not performed or verified by this checkpoint; do not confuse the closed admission with disabled ingress. Preview URL state was last verified in November, not rechecked here.
+- Full nine-trial benchmark, GitHub Actions environment-secret equivalence, and model-file recovery are outside this diagnostic acceptance and are not claimed PASS. PR #10 remains open; no runtime code changed.
+
+For subsequent authorized tests, use the existing diagnostic ledger, a dataset-allowlisted request, a bounded deadline, the verified IPv4 VPC origin, and guaranteed cleanup plus independent closed-admission readback. Do not repeat the successful smoke solely for maintenance acceptance, rotate valid runtime credentials, or consume the benchmark ledger.
+
+## Architecture and resource inventory (historical inventory; see current checkpoint)
 
 ```text
 GitHub Actions (r10-benchmark.yml; environment r10-macbook-local)
   POST HTTPS /v1/chat/completions, HMAC v2 + Bearer
     -> Cloudflare Worker edh-r10-byoi-worker
        -> Durable Object R10NonceGate (nonce replay and 9-admission quota)
-       -> PRIVATE_GATEWAY VPC Service (HTTP localhost:8093)
+       -> PRIVATE_GATEWAY VPC Service (HTTP 127.0.0.1:8093)
        -> existing Cloudflare Tunnel edh-r10-byoi-private
        -> Mac gateway.py bound 127.0.0.1:8093
        -> local llama.cpp Qwen3.5-4B bound 127.0.0.1:8092
@@ -19,7 +33,7 @@ GitHub Actions (r10-benchmark.yml; environment r10-macbook-local)
 - PR #10 branch: `experiment/r10-byoi-access-smoke`.
 - Worker: `edh-r10-byoi-worker`; Cloudflare account ID `37cfceb9bfb0fa822746c398070e8d1e`.
 - Tunnel: `edh-r10-byoi-private`; ID `a5798f68-ff35-414c-b121-f4e99bc8ffcd`. Existing remotely managed tunnel; **do not recreate or rotate token by default**.
-- VPC Service: `edh-r10-byoi-gateway`, ID `01a21d39-e39c-75a0-9bea-a82ad41879af`, HTTP host `localhost`, port `8093`. Worker binding `PRIVATE_GATEWAY`.
+- VPC Service: `edh-r10-byoi-gateway`, ID `01a21d39-e39c-75a0-9bea-a82ad41879af`, HTTP IPv4 `127.0.0.1`, port `8093` (updated 2026-12-10). Worker binding `PRIVATE_GATEWAY`.
 - Durable Object class `R10NonceGate`, binding `R10_NONCES`, migration tag `r10-nonce-v1`.
 - Diagnostic gate ID `r10-byoi-diagnostic-v1`; benchmark gate ID `r10-byoi-one-shot`. Both are persistent and independently capped at nine *admitted* requests. Changing the ID does not reset the counter.
 - GitHub environment: `r10-macbook-local`; experimental branch allowed in deployment branch policy (verified manually 2026-11-28).
