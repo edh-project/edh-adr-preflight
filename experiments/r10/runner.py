@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """R10-A format-only feasibility probe. Synthetic cases; no execution authority."""
-import json, hashlib, time, random, statistics, sys, pathlib, urllib.request, urllib.parse, os, platform, argparse, subprocess
+import json, hashlib, time, random, statistics, sys, pathlib, urllib.request, urllib.error, urllib.parse, os, platform, argparse, subprocess
+from byoi_auth import access_headers, http_failure, USER_AGENT
 parser=argparse.ArgumentParser()
 parser.add_argument('--output',required=True)
 parser.add_argument('--suite', choices=['original-six','adr-only'],default='original-six')
 parser.add_argument('--repeats',type=int,choices=[1,2,3],default=1)
 parser.add_argument('--provider',choices=['llama','openai-compatible','anthropic'],default='llama')
 parser.add_argument('--profile',default='local')
+parser.add_argument('--diagnostic-only',action='store_true',help='One scheduled BYOI trial; not a benchmark')
 args=parser.parse_args()
+if args.diagnostic_only and (args.profile!='macbook-local' or args.suite!='adr-only' or args.repeats!=1 or args.provider!='openai-compatible'):
+    parser.error('diagnostic-only requires bounded macbook-local profile')
 root=pathlib.Path(args.output)
 root.mkdir(parents=True,exist_ok=False)
 data=pathlib.Path(__file__).with_name('dataset.json').read_bytes()
@@ -42,8 +46,10 @@ settings['model']=os.environ.get('R10_MODEL','qwen4b')
 if not settings['model']: raise ValueError('Missing model ID')
 if args.provider!='llama':
     for k in ('seed','cache_prompt','chat_template_kwargs'): settings.pop(k,None)
+byoi_headers=access_headers(args.profile,args.provider,base,args.suite,args.repeats,settings['model'],os.environ)
 def request_model(inp):
     headers={'Content-Type':'application/json'}
+    if args.profile=='macbook-local': headers['User-Agent']=USER_AGENT
     if args.provider=='anthropic':
         if not key: raise ValueError('Missing API key')
         headers.update({'x-api-key':key,'anthropic-version':'2023-06-01'})
@@ -53,7 +59,9 @@ def request_model(inp):
         if key: headers['Authorization']='Bearer '+key
         payload={**settings,'messages':[{'role':'system','content':system},{'role':'user','content':inp}]}
         path='/v1/chat/completions' if args.profile=='local' else '/chat/completions'
-    req=urllib.request.Request(base+path,data=compact(payload).encode(),headers=headers)
+    encoded=compact(payload).encode()
+    headers.update(access_headers(args.profile,args.provider,base,args.suite,args.repeats,settings['model'],os.environ,encoded))
+    req=urllib.request.Request(base+path,data=encoded,headers=headers)
     with opener.open(req,timeout=90) as f: raw=json.load(f)
     if args.provider=='anthropic':
         usage=raw.get('usage',{})
@@ -87,10 +95,11 @@ def hardware_metadata():
         result["image_os"]=os.environ.get("ImageOS")
         result["image_version"]=os.environ.get("ImageVersion")
     return result
-meta={'hardware_metadata':hardware_metadata(),'mode':'live','dataset_sha256':sha(data),'script_sha256':sha(pathlib.Path(__file__).read_bytes()),'model_meta':model['data'],'n_ctx':props.get('default_generation_settings',{}).get('n_ctx'),'slots':props.get('total_slots'),'settings':settings,'system':system,'arms':arms,'repeats':args.repeats,'suite':args.suite,'profile':args.profile,'provider':args.provider,'schema_enforcement':'requested_not_verified','execution_authorized':False,'hardware':platform.machine()+' '+platform.system()}
+meta={'hardware_metadata':hardware_metadata(),'mode':'diagnostic' if args.diagnostic_only else 'live','dataset_sha256':sha(data),'script_sha256':sha(pathlib.Path(__file__).read_bytes()),'model_meta':model['data'],'n_ctx':props.get('default_generation_settings',{}).get('n_ctx'),'slots':props.get('total_slots'),'settings':settings,'system':system,'arms':arms,'repeats':args.repeats,'suite':args.suite,'profile':args.profile,'provider':args.provider,'schema_enforcement':'requested_not_verified','execution_authorized':False,'hardware':platform.machine()+' '+platform.system()}
 (root/'provenance.json').write_text(json.dumps(meta,indent=2)+'\n')
 schedule=[(c,a,rep) for c in cases for a in arms for rep in range(args.repeats)]
 random.Random(271126).shuffle(schedule)
+if args.diagnostic_only: schedule=schedule[:1]
 rows=[]
 def strict_json(s):
     def unique(pairs):
@@ -121,13 +130,16 @@ for case,arm,rep in schedule:
             found.add(pair)
         row['valid']=True
         row['found']=sorted(found)
+    except urllib.error.HTTPError as e:
+        row['error']='HTTPError'; row.update(http_failure(e)); found=set()
+        print('HTTP failure:',row['http_status'],row['http_error_kind'],flush=True)
     except Exception as e:
         row['error']=type(e).__name__; found=set()
     row.update(elapsed_seconds=round(time.monotonic()-start,6),exact=row['valid'] and found==gold,tp=len(found&gold),fp=len(found-gold),fn=len(gold-found))
     rows.append(row)
     with (root/'trials.jsonl').open('a') as f:f.write(compact(row)+'\n')
     print(case['id'],arm,'valid',row['valid'],'exact',row['exact'],'seconds',row['elapsed_seconds'],flush=True)
-    if len(rows)==1 and 'model_reported' not in row:
+    if 'model_reported' not in row:
         print('Transport / API precheck failed; stop without retrying',flush=True); break
 summary={}
 for arm in arms:
@@ -135,7 +147,7 @@ for arm in arms:
     valid=[r for r in a if r['valid']]
     med=lambda vals:statistics.median(vals) if vals else None
     summary[arm]={'trials':len(a),'valid':len(valid),'exact':sum(r['exact'] for r in a),'tp':sum(r['tp'] for r in a),'fp':sum(r['fp'] for r in a),'fn':sum(r['fn'] for r in a),'median_wall_seconds':med([r['elapsed_seconds'] for r in a]),'median_prompt_tokens':med([r['usage']['prompt_tokens'] for r in a if 'prompt_tokens' in r['usage']]),'median_total_tokens':med([r['usage']['total_tokens'] for r in a if 'total_tokens' in r['usage']]),'reasoning_nonempty':sum(bool(r.get('reasoning_chars')) for r in a)}
-report={'status':'FEASIBILITY_ONLY' if len(rows)==len(schedule) else 'INCOMPLETE','arms':summary,'cases':len(cases),'trials':len(rows),'limitations':['reused six synthetic development cases','development cases; no independent holdout','fixed output JSON schema; server enforcement not independently confirmed','wall time only, no energy or utilization measurement','no causal or production claims']}
+report={'status':'DIAGNOSTIC_ONLY' if args.diagnostic_only else ('FEASIBILITY_ONLY' if len(rows)==len(schedule) else 'INCOMPLETE'),'arms':summary,'cases':len(cases),'trials':len(rows),'limitations':['reused six synthetic development cases','development cases; no independent holdout','fixed output JSON schema; server enforcement not independently confirmed','wall time only, no energy or utilization measurement','no causal or production claims']}
 (root/'comparison.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2),flush=True)
 

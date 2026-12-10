@@ -25,8 +25,12 @@ on:
       external_profile:
         description: Approved external service profile (ignored in free mode)
         type: choice
-        options: [external-1, external-2, external-3, external-4, openai, anthropic]
+        options: [external-1, external-2, external-3, external-4, openai, anthropic, macbook-local]
         default: external-1
+      byoi_diagnostic_only:
+        description: One signed diagnostic trial only; operator must select diagnostic ledger
+        type: boolean
+        default: false
       authorize_nonfree:
         description: Explicitly authorize potentially billed runner/API calls and synthetic payload disclosure
         type: boolean
@@ -38,7 +42,14 @@ concurrency:
   cancel-in-progress: false
 jobs:
   gate:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' ||
+      (github.ref == 'refs/heads/experiment/r10-byoi-access-smoke' &&
+       inputs.mode == 'external-api' &&
+       inputs.external_profile == 'macbook-local' &&
+       inputs.suite == 'adr-only' &&
+       inputs.repeats == '1' &&
+       inputs.authorize_nonfree)
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -50,11 +61,21 @@ jobs:
           CPU_LABEL: ${{ vars.R10_PAID_CPU_RUNNER }}
           GPU_LABEL: ${{ vars.R10_PAID_GPU_RUNNER }}
           HARDWARE: ${{ inputs.paid_hardware }}
+          PROFILE: ${{ inputs.external_profile }}
+          SUITE: ${{ inputs.suite }}
+          REPEATS: ${{ inputs.repeats }}
+          DIAGNOSTIC: ${{ inputs.byoi_diagnostic_only }}
         run: |
+          if [ "$DIAGNOSTIC" = true ]; then
+            test "$MODE" = external-api && test "$PROFILE" = macbook-local || { echo 'Diagnostic requires macbook-local external mode'; exit 1; }
+          fi
           if [ "$MODE" = github-free ]; then
             test "$PUBLIC" = true || { echo 'Free mode requires public repository'; exit 1; }
           else
             test "$APPROVED" = true || { echo 'Explicit authorization required'; exit 1; }
+          fi
+          if [ "$MODE" = external-api ] && [ "$PROFILE" = macbook-local ]; then
+            test "$SUITE" = adr-only && test "$REPEATS" = 1 || { echo 'BYOI smoke requires adr-only and one repeat'; exit 1; }
           fi
           if [ "$MODE" = github-paid ]; then
             if [ "$HARDWARE" = cpu ]; then label="$CPU_LABEL"; else label="$GPU_LABEL"; fi
@@ -119,6 +140,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Offline BYOI regression (no inference credentials in test step)
+        run: |
+          python3 -m unittest discover -s experiments/r10 -p test_byoi_auth.py
+          node --test experiments/r10/byoi/worker.test.mjs
       - name: Run approved external benchmark
         env:
           R10_SUITE: ${{ inputs.suite }}
@@ -127,18 +152,22 @@ jobs:
           R10_URL: ${{ vars.R10_URL }}
           R10_MODEL: ${{ vars.R10_MODEL }}
           R10_API_KEY: ${{ secrets.R10_API_KEY }}
+          R10_HMAC_KEY: ${{ inputs.external_profile == 'macbook-local' && secrets.R10_HMAC_KEY || '' }}
           PROFILE: ${{ inputs.external_profile }}
+          DIAGNOSTIC: ${{ inputs.byoi_diagnostic_only }}
         run: |
           test "$R10_EXTERNAL_APPROVED" = true && test -n "$R10_URL" && test -n "$R10_MODEL" || { echo 'Approved environment configuration required'; exit 1; }
           provider=openai-compatible
           if [ "$PROFILE" = anthropic ]; then provider=anthropic; fi
-          python3 experiments/r10/runner.py --output reports/r10 --suite "$R10_SUITE" --repeats "$R10_REPEATS" --provider "$provider" --profile "$PROFILE"
+          diagnostic=()
+          if [ "$DIAGNOSTIC" = true ]; then diagnostic+=(--diagnostic-only); fi
+          python3 experiments/r10/runner.py --output reports/r10 --suite "$R10_SUITE" --repeats "$R10_REPEATS" --provider "$provider" --profile "$PROFILE" "${diagnostic[@]}"
       - name: Generate benchmark report and SVG charts
-        if: always()
+        if: always() && !inputs.byoi_diagnostic_only
         run: python3 experiments/r10/report.py reports/r10 --mode external-api
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: r10-external-evidence
+          name: ${{ inputs.byoi_diagnostic_only && 'r10-byoi-diagnostic-evidence' || 'r10-external-evidence' }}
           path: reports/r10/
           retention-days: 7
