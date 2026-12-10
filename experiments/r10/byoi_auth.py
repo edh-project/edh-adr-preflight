@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 
 PROFILE = "macbook-local"
 PATH = "/v1/chat/completions"
+USER_AGENT = "EDH-R10-Benchmark/1.0"
 
 def access_headers(profile, provider, base, suite, repeats, model, env, body=None):
     if profile != PROFILE:

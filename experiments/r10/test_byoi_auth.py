@@ -2,9 +2,11 @@ import unittest
 import hashlib
 import hmac
 from unittest.mock import patch
-from byoi_auth import access_headers, http_failure
+from byoi_auth import access_headers, http_failure, USER_AGENT
 
 class TestBYOIAuth(unittest.TestCase):
+    def test_application_user_agent(self):
+        self.assertEqual(USER_AGENT, 'EDH-R10-Benchmark/1.0')
     def call(self, **overrides):
         args=dict(profile="macbook-local",provider="openai-compatible",
                   base="https://example.invalid/v1",suite="adr-only",repeats=1,
