@@ -2,7 +2,7 @@ import unittest
 import hashlib
 import hmac
 from unittest.mock import patch
-from byoi_auth import access_headers
+from byoi_auth import access_headers, http_failure
 
 class TestBYOIAuth(unittest.TestCase):
     def call(self, **overrides):
@@ -37,4 +37,26 @@ class TestBYOIAuth(unittest.TestCase):
                     {"R10_HMAC_KEY":"K"*40,"R10_API_KEY":"g"*43}):
             with self.assertRaises(ValueError): self.call(env=env)
         with self.assertRaises(ValueError): self.call(body=b"x"*16385)
+class TestHTTPFailure(unittest.TestCase):
+    def failure(self, status, body):
+        import io
+        from urllib.error import HTTPError
+        response=io.BytesIO(body)
+        e=HTTPError("https://example.invalid/secret",status,"secret",{"Authorization":"secret"},response)
+        result=http_failure(e)
+        self.assertTrue(response.closed)
+        return result
+    def test_fixed_classifications(self):
+        for status,body,kind in (
+            (403,b"error code: 1010","cloudflare_1010"),
+            (403,b'{"error":"signature invalid"}',"signature_invalid"),
+            (503,b'{"error":"admission closed"}',"admission_closed"),
+            (502,b'{"error":"private transport unavailable"}',"private_transport_unavailable"),
+            (403,b'{"error":"gateway denied or unavailable"}',"gateway_denied_or_unavailable"),
+            (429,b'{"error":"replay or quota denied"}',"ledger_denied")):
+            self.assertEqual(self.failure(status,body),{"http_status":status,"http_error_kind":kind})
+    def test_unknown_body_not_retained(self):
+        for body in (b"secret",b'{"error":"secret"}',b'{"error":[]}',b"x"*4096,b'{"error":"signature invalid","secret":"secret"}'):
+            self.assertEqual(self.failure(403,body),{"http_status":403,"http_error_kind":"unclassified_http_error"})
+
 if __name__=="__main__": unittest.main()

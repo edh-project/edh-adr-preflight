@@ -37,3 +37,46 @@ def access_headers(profile, provider, base, suite, repeats, model, env, body=Non
     signature = hmac.new(key.encode(), message.encode(), hashlib.sha256).hexdigest()
     return {"X-R10-Timestamp": timestamp, "X-R10-Nonce": nonce,
             "X-R10-Signature": signature}
+
+# Only fixed classifications may leave this process; never persist remote body,
+# arbitrary headers, request headers, URLs or exception messages.
+def http_failure(error):
+    import json
+    import re
+    status = int(error.code)
+    kind = "unclassified_http_error"
+    try:
+        raw = error.read(2049)
+        if len(raw) <= 2048:
+            try:
+                obj = json.loads(raw)
+            except (ValueError, UnicodeError):
+                obj = None
+            known = {
+                (404, "route denied"): "route_denied",
+                (405, "method denied"): "method_denied",
+                (503, "admission ledger not configured"): "ledger_not_configured",
+                (503, "admission closed"): "admission_closed",
+                (403, "signature required"): "signature_required",
+                (403, "signature expired"): "signature_expired",
+                (403, "signature invalid"): "signature_invalid",
+                (401, "grant required"): "grant_required",
+                (415, "content type denied"): "content_type_denied",
+                (413, "body limit"): "body_limit",
+                (400, "request denied"): "request_denied",
+                (409, "replay or quota denied"): "replay_denied",
+                (429, "replay or quota denied"): "ledger_denied",
+                (503, "replay protection unavailable"): "ledger_unavailable",
+                (502, "private transport unavailable"): "private_transport_unavailable",
+            }
+            if isinstance(obj, dict) and set(obj) == {"error"} and isinstance(obj["error"], str):
+                kind = known.get((status, obj["error"]), kind)
+                if status in (400,401,403,404,405,413,429,502) and obj["error"] == "gateway denied or unavailable":
+                    kind = "gateway_denied_or_unavailable"
+            elif status == 403 and re.fullmatch(rb"\s*error code: 1010\s*", raw, re.I):
+                kind = "cloudflare_1010"
+    except Exception:
+        pass
+    finally:
+        error.close()
+    return {"http_status": status, "http_error_kind": kind}
